@@ -430,6 +430,14 @@
   .copy-btn { font-family: var(--f-display); font-weight: 600; font-size: var(--s-sm); padding: 8px 16px; border-radius: 999px; background: var(--paper); color: var(--red); border: 2px solid var(--line); cursor: pointer; }
   @media (max-width: 420px) { .line-card { grid-template-columns: 1fr; justify-items: center; text-align: center; } .line-actions { justify-content: center; } }
   /* WhatsApp card for friends in Lao PDR: same card as LINE, green accents, Lao first with Thai below */
+  .phone-card { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: var(--white); color: var(--ink); border-radius: 20px; padding: 14px 16px; }
+  .phone-ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: var(--white); }
+  .phone-ico svg { width: 26px; height: 26px; }
+  .phone-info { display: grid; gap: 2px; min-width: 0; }
+  .phone-label { font-size: var(--s-xs); color: var(--muted); }
+  .phone-num { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.5rem, 5vw, 1.9rem); line-height: 1.15; color: var(--red); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .phone-btn { padding: 10px 20px; font-size: var(--s-sm); }
+  @media (max-width: 420px) { .phone-card { grid-template-columns: auto 1fr; } .phone-btn { grid-column: 1 / -1; } }
   .wa-card { border-left: 6px solid #25D366; }
   .line-card .wa-tag { justify-self: start; font-family: var(--f-display); font-weight: 700; font-size: var(--s-xs); color: #0B7A3B; background: #E3F8EC; padding: 2px 12px; border-radius: 999px; }
   .line-card .wa-note { margin: 0; font-size: var(--s-sm); line-height: 1.6; }
@@ -453,8 +461,10 @@
 
   .mbar { display: none; }
   @media (max-width: 760px) {
-    .mbar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(255,255,255,.96); box-shadow: 0 -6px 20px rgba(42,11,12,.14); transition: transform .2s ease; }
+    .mbar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(255,255,255,.96); box-shadow: 0 -6px 20px rgba(42,11,12,.14); transition: transform .2s ease; }
     .mbar .btn { padding: 10px 12px; font-size: var(--s-sm); white-space: nowrap; }
+    .mbar-call { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: var(--white); }
+    .mbar-call svg { width: 22px; height: 22px; }
     .mbar.away { transform: translateY(110%); }
     body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   }
@@ -957,7 +967,7 @@
     <div class="contact-copy">
       <span class="eyebrow" style="color: var(--tea-soft)">สนใจแฟรนไชส์</span>
       <h2 id="ct-h">พร้อมเปิดร้านชานัวของคุณแล้วหรือยัง?</h2>
-      <p>สแกน QR หรือกดเพิ่มเพื่อนใน LINE แล้วทักมาได้เลย ทีมจะส่งราคาและรายละเอียดของแต่ละรูปแบบร้านให้</p>
+      <p>สแกน QR หรือกดเพิ่มเพื่อนใน LINE แล้วทักมาได้เลย ทีมจะส่งราคาและรายละเอียดของแต่ละรูปแบบร้านให้ หรือโทรหาน้องหม่อนไหม <span class="nowrap">095-142-3264</span></p>
       <p class="ct-promo"><b>จองภายใน 31 ธ.ค. นี้เท่านั้น</b> รับฟรี! อินฟลูชื่อดังประจำจังหวัดทำคลิปรีวิววันเปิดร้าน</p>
       <div class="line-card">
         <img loading="lazy" decoding="async" src="assets/line-qr.png" width="540" height="540" alt="QR code สำหรับเพิ่มเพื่อน LINE ชานัว">
@@ -968,6 +978,14 @@
             <button class="copy-btn" type="button" data-text="https://lin.ee/UHhTVER">คัดลอกลิงก์</button>
           </div>
         </div>
+      </div>
+      <div class="phone-card">
+        <span class="phone-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <div class="phone-info">
+          <span class="phone-label">โทรคุยกับทีมงาน · น้องหม่อนไหม</span>
+          <a class="phone-num" href="tel:0951423264">095-142-3264</a>
+        </div>
+        <a class="btn btn-red phone-btn" href="tel:0951423264">โทรเลย</a>
       </div>
       <div class="line-card wa-card" lang="lo">
         <img loading="lazy" decoding="async" src="assets/whatsapp-qr.png" width="528" height="528" alt="QR code ສຳລັບທັກ WhatsApp ຊານົວ (QR code สำหรับทัก WhatsApp ชานัว)">
@@ -1006,6 +1024,7 @@
 </section>
 
 <div class="mbar away" id="mbar" aria-label="ทางลัด">
+  <a class="mbar-call" href="tel:0951423264" aria-label="โทร 095-142-3264 น้องหม่อนไหม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
   <a class="btn btn-outline" href="/check-branch/">เช็คสาขาว่าง</a>
   <a class="btn btn-red" href="https://lin.ee/UHhTVER" target="_blank" rel="noopener">ทัก LINE</a>
 </div>
