@@ -49,7 +49,7 @@
 
   .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   section .wrap { padding-block: clamp(56px, 8vw, 96px); }
-  section[id] { scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+  section[id] { scroll-margin-top: calc(68px + env(safe-area-inset-top, 0px)); }
   .eyebrow { font-family: var(--f-display); font-weight: 700; font-size: var(--s-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
   .sec-head { display: grid; gap: 10px; max-width: 46rem; margin-bottom: 40px; }
   .sec-head h2 { font-size: var(--s-xl); font-weight: 800; }
@@ -430,7 +430,7 @@
   .copy-btn { font-family: var(--f-display); font-weight: 600; font-size: var(--s-sm); padding: 8px 16px; border-radius: 999px; background: var(--paper); color: var(--red); border: 2px solid var(--line); cursor: pointer; }
   @media (max-width: 420px) { .line-card { grid-template-columns: 1fr; justify-items: center; text-align: center; } .line-actions { justify-content: center; } }
   /* WhatsApp card for friends in Lao PDR: same card as LINE, green accents, Lao first with Thai below */
-  .phone-card { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: var(--white); color: var(--ink); border-radius: 20px; padding: 14px 16px; }
+  .phone-card { scroll-margin-top: calc(84px + env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: var(--white); color: var(--ink); border-radius: 20px; padding: 14px 16px; }
   .phone-ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: var(--white); }
   .phone-ico svg { width: 26px; height: 26px; }
   .phone-info { display: grid; gap: 2px; min-width: 0; }
@@ -978,7 +978,7 @@
           </div>
         </div>
       </div>
-      <div class="phone-card">
+      <div class="phone-card" id="call">
         <span class="phone-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
         <div class="phone-info">
           <span class="phone-label">โทรคุยกับทีมงาน · น้องหม่อนไหม</span>
@@ -1084,6 +1084,15 @@
     });
     card.appendChild(more);
   });
+
+  // Links like chanourth.com/#call or /#contact: the browser jumps before the package lists above
+  // are collapsed and images load, which moves the target. Jump again once the layout has settled.
+  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) {
+    const jump = () => target.scrollIntoView({ block: "start", behavior: "instant" });
+    requestAnimationFrame(jump);
+    addEventListener("load", jump, { once: true });
+  }
 
   // Sticky bar on phones: appears once the hero (which has its own buttons) scrolls away,
   // and hides again over the contact section (which has the same buttons)
