@@ -321,20 +321,30 @@ function setup() {
   if (br.getLastRow() < 2) br.getRange(2, 1, DEFAULT_BRANCHES.length, 3).setValues(DEFAULT_BRANCHES);
   var props = PropertiesService.getScriptProperties(), msg = 'ตั้งค่าแผ่นงานเรียบร้อย';
   if (!props.getProperty('ADMIN_PASSWORD')) {
-    var pw = String(Math.floor(100000 + Math.random() * 900000));
+    var ui = null;
+    try { ui = SpreadsheetApp.getUi(); } catch (err) { ui = null; } // รันจากหน้าโค้ด จะไม่มีกล่องให้พิมพ์
+    var pw = ui ? askPassword_(ui, 'ตั้งรหัสแอดมิน') : '';
+    if (!pw) pw = String(Math.floor(100000 + Math.random() * 900000));
     props.setProperty('ADMIN_PASSWORD', pw);
-    msg += '\nรหัสแอดมินเริ่มต้น: ' + pw + '\n(เปลี่ยนได้ที่เมนู พัสดุชาโทรี่ → ตั้ง / เปลี่ยนรหัสแอดมิน)';
+    msg += '\nรหัสแอดมิน: ' + pw + '\n(เปลี่ยนได้ที่เมนู พัสดุชาโทรี่ → ตั้ง / เปลี่ยนรหัสแอดมิน)';
   }
   console.log(msg);
   try { SpreadsheetApp.getUi().alert(msg); } catch (err) { /* รันจากหน้าโค้ด ดูข้อความใน Log แทน */ }
 }
 
+/** ถามรหัสแอดมินในชีต คืนค่า '' ถ้ากดยกเลิกหรือสั้นเกินไป */
+function askPassword_(ui, title) {
+  var r = ui.prompt(title, 'อย่างน้อย 6 ตัวอักษร ใช้เข้าหน้าบันทึกเลขพัสดุบนเว็บ (chatorythailand.com/parcel/#admin)', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return '';
+  var pw = r.getResponseText().trim();
+  if (pw.length < 6) { ui.alert('รหัสสั้นเกินไป (อย่างน้อย 6 ตัวอักษร)'); return ''; }
+  return pw;
+}
+
 function setAdminPassword() {
   var ui = SpreadsheetApp.getUi();
-  var r = ui.prompt('รหัสแอดมินใหม่', 'อย่างน้อย 6 ตัวอักษร ใช้เข้าหน้าบันทึกเลขพัสดุบนเว็บ', ui.ButtonSet.OK_CANCEL);
-  if (r.getSelectedButton() !== ui.Button.OK) return;
-  var pw = r.getResponseText().trim();
-  if (pw.length < 6) { ui.alert('รหัสสั้นเกินไป ยังไม่ได้เปลี่ยน'); return; }
+  var pw = askPassword_(ui, 'รหัสแอดมินใหม่');
+  if (!pw) return;
   PropertiesService.getScriptProperties().setProperty('ADMIN_PASSWORD', pw);
   ui.alert('เปลี่ยนรหัสแอดมินแล้ว');
 }
