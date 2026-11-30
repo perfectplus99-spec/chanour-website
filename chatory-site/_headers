@@ -2,3 +2,6 @@
   Cache-Control: public, max-age=604800
 /*.json
   Cache-Control: public, max-age=3600
+/parcel/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache

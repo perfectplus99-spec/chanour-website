@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E64926">
+<title>เช็คเลขพัสดุ · ชาโทรี่</title>
+<link rel="icon" href="../assets/logo-face.webp" type="image/webp">
+<link rel="apple-touch-icon" href="../assets/logo-face.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600;700&family=Titan+One&family=Anuphan:wght@400;500;600&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --orange: #E64926; --orange-deep: #C93A1A; --orange-soft: #FBE1D6; --orange-strong: #CC3D1C; --orange-ink: #C2381A;
+    --brown: #B8331A; --blue: #3F59B0; --heading: #2E2724; --yellow: #FFD84D; --on-yellow: #2E2724; --on: #FFFFFF;
+    --bg: #FFFCF8; --surface: #FFFFFF; --panel: #FBF2EA; --ink: #3B3431; --muted: #7A6D66; --line: #EEDFD3;
+    --green: #06A94D; --ok-soft: #E9F8EF; --danger: #C0262D; --danger-soft: #FCE8E8;
+    --f-display: "Mitr", "Sukhumvit Set", "Thonburi", system-ui, sans-serif;
+    --f-poster: "Titan One", "Mitr", system-ui, sans-serif;
+    --f-body: "Anuphan", "Sukhumvit Set", "Thonburi", system-ui, sans-serif;
+    --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius: 22px;
+    --drip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cpath d='M0 0H120V10C114 10 112 14 112 20C112 30 104 30 104 20C104 14 100 12 94 12C86 12 84 16 84 26C84 38 74 38 74 26C74 16 70 12 62 12C56 12 52 14 52 18C52 24 44 24 44 18C44 13 40 10 32 10C26 10 24 14 24 22C24 34 14 34 14 22C14 14 10 10 0 10Z'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; min-height: 100vh; background: var(--panel); color: var(--ink); font-family: var(--f-body); font-size: 1rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.35; margin: 0; color: var(--heading); }
+  p { margin: 0; }
+  img { display: block; max-width: 100%; height: auto; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 2px; border-radius: 8px; }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* ---------- Header ---------- */
+  .top { background: var(--orange); color: var(--on); padding-top: env(safe-area-inset-top, 0px); position: relative; overflow: hidden; }
+  .top::before { content: ""; position: absolute; width: 340px; height: 340px; right: -120px; top: -150px; border-radius: 50%; background: rgba(255,255,255,.08); }
+  .top .wrap { position: relative; display: flex; align-items: center; gap: 14px; padding-block: 18px 14px; }
+  .face { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 3px solid var(--on); flex: none; background: var(--orange); box-shadow: 0 4px 0 var(--orange-strong); }
+  .face img { width: 100%; height: 100%; object-fit: cover; }
+  .top b { display: block; font-family: var(--f-poster); font-weight: 400; font-size: 1.6rem; line-height: 1; letter-spacing: .02em; }
+  .top h1 { color: var(--on); font-size: clamp(1.25rem, 5vw, 1.6rem); font-weight: 600; margin-top: 4px; }
+  .top .tag { margin-left: auto; align-self: flex-start; font-family: var(--f-display); font-weight: 500; font-size: .8rem; background: var(--yellow); color: var(--on-yellow); padding: 3px 12px; border-radius: 999px; transform: rotate(3deg); box-shadow: 0 3px 0 var(--brown); white-space: nowrap; }
+  .drip { --above: var(--orange); --below: var(--panel); --accent: var(--orange-strong); position: relative; height: 34px; margin-top: -1px; background: var(--below); overflow-x: clip; }
+  .drip::before, .drip::after { content: ""; position: absolute; inset: 0; -webkit-mask: var(--drip) 0 0 / 102px 34px repeat-x; mask: var(--drip) 0 0 / 102px 34px repeat-x; }
+  .drip::before { background: var(--accent); transform: translate(31px, 6px); }
+  .drip::after { background: var(--above); }
+
+  main { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 18px; box-shadow: 0 1px 0 var(--line), 0 6px 20px rgba(184,51,26,.07); margin-top: 16px; }
+  .card h2 { font-size: 1.2rem; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .demo { margin-top: 12px; background: var(--yellow); color: var(--on-yellow); border-radius: 14px; padding: 10px 14px; font-size: .9rem; }
+  .demo b { font-family: var(--f-display); font-weight: 600; }
+
+  /* ---------- Buttons & fields ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--f-display); font-weight: 600; font-size: 1rem; line-height: 1.3; padding: 11px 20px; border-radius: 999px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .12s ease, background .12s ease; text-align: center; min-height: 44px; }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-orange { background: var(--orange); color: var(--on); box-shadow: 0 4px 0 var(--brown); }
+  .btn-orange:hover { background: var(--orange-deep); }
+  .btn-outline { background: var(--surface); color: var(--orange-ink); border-color: var(--orange-ink); }
+  .btn-line { background: var(--green); color: var(--on); }
+  .btn-soft { background: var(--orange-soft); color: var(--orange-ink); }
+  .btn-sm { font-size: .9rem; padding: 6px 14px; min-height: 38px; }
+  .btn-danger { background: var(--surface); color: var(--danger); border-color: #EBC2C3; }
+  .btn[disabled] { opacity: .55; cursor: progress; }
+  .field { display: grid; gap: 6px; margin-top: 14px; }
+  .field > span { font-family: var(--f-display); font-weight: 500; color: var(--heading); }
+  .field small { color: var(--muted); font-size: .85rem; }
+  .input { width: 100%; border: 2px solid var(--line); background: var(--surface); border-radius: 14px; padding: 10px 14px; min-height: 46px; font-size: 1rem; }
+  .input:focus { border-color: var(--orange); outline: none; }
+  textarea.input { min-height: 130px; resize: vertical; font-family: var(--f-mono); letter-spacing: .02em; }
+  .search { position: relative; }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
+  .search .input { padding-left: 44px; }
+
+  /* ---------- Branch picker ---------- */
+  .group-h { display: flex; align-items: center; gap: 8px; margin: 18px 0 8px; font-family: var(--f-display); font-weight: 600; color: var(--orange-ink); font-size: .95rem; letter-spacing: .04em; }
+  .group-h img { width: 26px; height: 26px; border-radius: 50%; }
+  .group-h small { color: var(--muted); font-weight: 500; }
+  .blist { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .bitem { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 10px 14px; cursor: pointer; }
+  .bitem:hover { border-color: var(--orange); }
+  .bitem b { display: block; font-family: var(--f-display); font-weight: 500; color: var(--heading); line-height: 1.35; }
+  .bitem code { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); }
+  .bitem .go { margin-left: auto; color: var(--orange); flex: none; }
+  .bitem .go svg { width: 20px; height: 20px; display: block; }
+  .empty { text-align: center; padding: 26px 10px; color: var(--muted); }
+  .empty img { width: 92px; margin: 0 auto 10px; border-radius: 50%; }
+  .empty b { display: block; font-family: var(--f-display); font-weight: 600; color: var(--heading); font-size: 1.1rem; margin-bottom: 2px; }
+
+  /* ---------- Branch result ---------- */
+  .bhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bhead .bface { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 2px solid var(--orange); flex: none; }
+  .bhead .bface img { width: 100%; height: 100%; object-fit: cover; }
+  .bhead .t { flex: 1 1 200px; min-width: 0; }
+  .bhead small { display: block; font-family: var(--f-display); font-size: .82rem; color: var(--orange-ink); letter-spacing: .06em; }
+  .bhead h2 { font-size: 1.25rem; overflow-wrap: anywhere; }
+  .bhead .acts { display: flex; gap: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .stats div { background: var(--panel); border-radius: 14px; padding: 8px 10px; text-align: center; }
+  .stats b { display: block; font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; color: var(--orange-ink); }
+  .stats span { font-size: .8rem; color: var(--muted); }
+
+  .round { margin-top: 14px; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 6px 20px rgba(184,51,26,.07); }
+  .round.new { outline: 3px solid var(--yellow); }
+  .rhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 16px 10px; border-bottom: 1px dashed var(--line); }
+  .rdate { font-family: var(--f-display); font-weight: 600; color: var(--heading); }
+  .rdate small { display: block; font-family: var(--f-body); font-weight: 400; font-size: .8rem; color: var(--muted); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-display); font-weight: 500; font-size: .88rem; padding: 3px 12px; border-radius: 999px; background: var(--panel); color: var(--heading); white-space: nowrap; }
+  .chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--muted)); }
+  .boxes { margin-left: auto; font-family: var(--f-display); font-weight: 600; background: var(--orange); color: var(--on); border-radius: 999px; padding: 3px 12px; font-size: .9rem; white-space: nowrap; }
+  .badge-new { font-family: var(--f-display); font-size: .78rem; background: var(--yellow); color: var(--on-yellow); border-radius: 999px; padding: 2px 10px; }
+  .note { margin: 12px 16px 0; background: #FFF6D6; border-left: 4px solid var(--yellow); border-radius: 10px; padding: 8px 12px; font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .note b { font-family: var(--f-display); font-weight: 500; display: block; font-size: .8rem; color: var(--muted); }
+  .nums { list-style: none; margin: 0; padding: 8px 16px 14px; display: grid; gap: 6px; }
+  .num { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .num:last-child { border-bottom: 0; }
+  .num .idx { width: 26px; height: 26px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-ink); font-family: var(--f-display); font-weight: 600; font-size: .8rem; display: grid; place-items: center; flex: none; }
+  .num code { font-family: var(--f-mono); font-size: 1.05rem; font-weight: 600; letter-spacing: .04em; color: var(--heading); overflow-wrap: anywhere; flex: 1 1 150px; }
+  .num .acts { display: flex; gap: 6px; margin-left: auto; }
+  .rfoot { display: flex; justify-content: flex-end; gap: 8px; padding: 0 16px 14px; flex-wrap: wrap; }
+  .rfoot code { margin-right: auto; align-self: center; font-family: var(--f-mono); font-size: .75rem; color: var(--muted); }
+
+  .help { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .help p { flex: 1 1 220px; }
+  .help b { font-family: var(--f-display); font-weight: 600; color: var(--heading); display: block; }
+
+  /* ---------- Admin ---------- */
+  .carriers { display: flex; flex-wrap: wrap; gap: 8px; }
+  .carriers label { position: relative; }
+  .carriers input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .carriers span { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--line); border-radius: 999px; padding: 7px 14px; font-family: var(--f-display); font-weight: 500; font-size: .92rem; background: var(--surface); min-height: 42px; }
+  .carriers span i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .carriers input:checked + span { border-color: var(--orange); background: var(--orange-soft); color: var(--orange-ink); }
+  .carriers input:focus-visible + span { outline: 3px solid var(--orange-ink); outline-offset: 2px; }
+  .count { font-family: var(--f-display); font-size: .9rem; color: var(--orange-ink); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+  .msg { margin-top: 12px; border-radius: 14px; padding: 10px 14px; font-size: .95rem; }
+  .msg.err { background: var(--danger-soft); color: var(--danger); }
+  .msg.ok { background: var(--ok-soft); color: #05652F; }
+  .done { margin-top: 16px; background: var(--ok-soft); border-radius: 18px; padding: 14px; }
+  .done b { font-family: var(--f-display); font-weight: 600; color: #05652F; }
+  .done pre { white-space: pre-wrap; font-family: var(--f-body); font-size: .92rem; background: var(--surface); border-radius: 12px; padding: 10px 12px; margin: 10px 0; overflow-wrap: anywhere; }
+  .admin-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+  .rec { display: grid; gap: 8px; margin-top: 10px; }
+  .rec-item { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .rec-item .t { flex: 1 1 220px; min-width: 0; }
+  .rec-item b { font-family: var(--f-display); font-weight: 500; color: var(--heading); display: block; overflow-wrap: anywhere; }
+  .rec-item small { color: var(--muted); font-size: .82rem; display: block; overflow-wrap: anywhere; }
+  .rec-item code { font-family: var(--f-mono); font-size: .82rem; }
+  .linkrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  .linkrow code { font-family: var(--f-mono); font-size: .82rem; background: var(--panel); border-radius: 8px; padding: 4px 8px; overflow-wrap: anywhere; }
+
+  .loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 28px 0; color: var(--muted); font-family: var(--f-display); }
+  .spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--orange-soft); border-top-color: var(--orange); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; background: var(--heading); color: var(--on); border-radius: 14px; padding: 10px 16px; font-size: .92rem; width: max-content; max-width: calc(100vw - 32px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 50; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  footer a { color: var(--orange-ink); }
+  @media (max-width: 420px) {
+    .face { width: 54px; height: 54px; }
+    .top b { font-size: 1.35rem; }
+    .top .tag { display: none; }
+    .card { padding: 16px 14px; }
+    .num .acts { width: 100%; margin-left: 34px; }
+    .num .acts .btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="face"><img src="../assets/logo-face.webp" alt="" width="224" height="224"></span>
+    <div>
+      <b>CHATORY</b>
+      <h1 id="pageTitle">เช็คเลขพัสดุ สาขา</h1>
+    </div>
+    <span class="tag">CHATORY · TORii</span>
+  </div>
+</header>
+<div class="drip" aria-hidden="true"></div>
+
+<main class="wrap">
+  <p class="demo" id="demoNote" hidden><b>โหมดตัวอย่าง</b> · ยังไม่ได้เชื่อมกับ Google Sheet ข้อมูลในหน้านี้เป็นข้อมูลสมมติ</p>
+
+  <!-- ============ ฝั่งสาขา ============ -->
+  <section id="viewBranch">
+    <div class="card" id="pick">
+      <h2>เลือกสาขาของคุณ</h2>
+      <p class="muted">ดูเลขพัสดุที่สำนักงานใหญ่ส่งของไปให้ กดคัดลอกหรือกดติดตามกับขนส่งได้ทันที</p>
+      <div class="field search">
+        <label class="sr" for="q">ค้นหาสาขา</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="input" id="q" type="search" placeholder="พิมพ์ชื่อสาขา จังหวัด หรือรหัสสาขา" autocomplete="off">
+      </div>
+      <div id="branchList" aria-live="polite"></div>
+    </div>
+
+    <div id="result" hidden>
+      <div class="card">
+        <div class="bhead">
+          <span class="bface"><img id="bFace" src="../assets/logo-face.webp" alt="" width="224" height="224"></span>
+          <div class="t"><small id="bBrand">CHATORY</small><h2 id="bName"></h2></div>
+          <div class="acts">
+            <button class="btn btn-soft btn-sm" type="button" id="refresh">รีเฟรช</button>
+            <button class="btn btn-outline btn-sm" type="button" id="change">เปลี่ยนสาขา</button>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div id="rounds" aria-live="polite"></div>
+    </div>
+
+    <div class="card help">
+      <p><b>พัสดุไม่ครบ หรือยังไม่ได้รับของ?</b><span class="muted">ทัก LINE ทีมงานชาโทรี่ แจ้งชื่อสาขาและเลขพัสดุ</span></p>
+      <a class="btn btn-line btn-sm" href="https://lin.ee/ZTb6A8g" target="_blank" rel="noopener" data-line>ทัก LINE <span data-line-id>@chatory168</span></a>
+    </div>
+  </section>
+
+  <!-- ============ ฝั่งแอดมิน (/parcel/#admin) ============ -->
+  <section id="viewAdmin" hidden>
+    <div class="card" id="login">
+      <h2>เข้าสู่ระบบแอดมิน</h2>
+      <p class="muted">สำหรับทีมจัดส่งของสำนักงานใหญ่ ใช้บันทึกเลขพัสดุให้สาขา</p>
+      <form id="loginForm">
+        <label class="field"><span>รหัสแอดมิน</span><input class="input" id="pw" type="password" autocomplete="current-password" required></label>
+        <div class="row"><button class="btn btn-orange" type="submit">เข้าสู่ระบบ</button><a class="btn btn-outline" href="./">ไปหน้าสาขา</a></div>
+        <p class="msg err" id="loginErr" hidden></p>
+      </form>
+    </div>
+
+    <div id="adminArea" hidden>
+      <div class="card">
+        <div class="admin-bar"><h2>บันทึกเลขพัสดุ 1 รอบ</h2><button class="btn btn-soft btn-sm" type="button" id="logout">ออกจากระบบ</button></div>
+        <form id="addForm" novalidate>
+          <label class="field"><span>ส่งไปที่สาขา</span><select class="input" id="aBranch" required></select></label>
+          <div class="field"><span>บริษัทขนส่ง</span><div class="carriers" id="aCarriers" role="radiogroup" aria-label="บริษัทขนส่ง"></div></div>
+          <label class="field"><span>เลขพัสดุ <span class="count" id="aCount"></span></span>
+            <textarea class="input" id="aNumbers" placeholder="วางหรือสแกนทีละบรรทัด ส่งหลายกล่องใส่ได้หลายเลข" spellcheck="false" autocapitalize="characters"></textarea>
+            <small>เลขซ้ำจะถูกตัดออกให้ จำนวนกล่องนับจากจำนวนเลข</small>
+          </label>
+          <label class="field"><span>หมายเหตุถึงสาขา <small>(ไม่บังคับ)</small></span><textarea class="input" id="aNote" style="min-height:80px;font-family:var(--f-body)" placeholder="เช่น ส่งไม่ครบ แก้ว 1 ลัง จะตามไปวันที่ ..."></textarea></label>
+          <div class="row"><button class="btn btn-orange" type="submit" id="aSave">บันทึกและแจ้งสาขา</button></div>
+          <p class="msg err" id="aErr" hidden></p>
+        </form>
+        <div class="done" id="aDone" hidden>
+          <b>บันทึกแล้ว</b> <span class="muted">คัดลอกข้อความด้านล่างไปส่งให้สาขาทาง LINE ได้เลย</span>
+          <pre id="aMsg"></pre>
+          <div class="row" style="margin-top:0"><button class="btn btn-orange btn-sm" type="button" id="aCopy">คัดลอกข้อความ</button><button class="btn btn-outline btn-sm" type="button" id="aAgain">บันทึกรอบถัดไป</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="admin-bar"><h2>รอบล่าสุด</h2><button class="btn btn-soft btn-sm" type="button" id="recentRefresh">รีเฟรช</button></div>
+        <p class="muted">แก้ไขรายละเอียดได้ในชีต "รายการส่ง" โดยตรง ลบทั้งรอบได้จากที่นี่</p>
+        <div class="rec" id="recent"></div>
+      </div>
+
+      <div class="card">
+        <h2>ลิงก์ของแต่ละสาขา</h2>
+        <p class="muted">ส่งลิงก์ให้สาขาครั้งเดียว เปิดแล้วจะเห็นพัสดุของสาขานั้นทันที</p>
+        <label class="field"><span>สาขา</span><select class="input" id="linkBranch"></select></label>
+        <div class="linkrow"><code id="linkOut"></code><button class="btn btn-soft btn-sm" type="button" id="linkCopy">คัดลอกลิงก์</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 ชาโทรี่ CHATORY · Thai Tea Every Day · <a href="../">chatorythailand.com</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
