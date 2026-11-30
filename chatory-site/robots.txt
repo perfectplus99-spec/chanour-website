@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /parcel/
 Sitemap: https://chatorythailand.com/sitemap.xml
