@@ -12,6 +12,8 @@
  */
 
 var CFG = {
+  SHEET_ID: '',                        // ใส่เมื่อใช้เป็นโปรเจกต์แยก (ไม่ได้ผูกกับชีต) ว่างไว้ = ใช้ชีตที่ผูกอยู่
+  INITIAL_PASSWORD: '',                // รหัสแอดมินตอนรัน setup ครั้งแรก (ห้ามใส่ในไฟล์บน GitHub) ว่าง = ถามในชีต หรือสุ่มให้
   BRANDS: ['chatory', 'torii'],        // แถวที่แบรนด์อื่น (เช่น chanour) จะถูกข้าม ใช้ชีตร่วมกันได้
   SHEET_ROWS: 'รายการส่ง',
   SHEET_BRANCHES: 'รหัสสาขา',
@@ -257,7 +259,7 @@ function respond_(action, p) {
 }
 
 function book_() {
-  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID') || CFG.SHEET_ID;
   return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
 }
 
@@ -323,7 +325,7 @@ function setup() {
   if (!props.getProperty('ADMIN_PASSWORD')) {
     var ui = null;
     try { ui = SpreadsheetApp.getUi(); } catch (err) { ui = null; } // รันจากหน้าโค้ด จะไม่มีกล่องให้พิมพ์
-    var pw = ui ? askPassword_(ui, 'ตั้งรหัสแอดมิน') : '';
+    var pw = str_(CFG.INITIAL_PASSWORD) || (ui ? askPassword_(ui, 'ตั้งรหัสแอดมิน') : '');
     if (!pw) pw = String(Math.floor(100000 + Math.random() * 900000));
     props.setProperty('ADMIN_PASSWORD', pw);
     msg += '\nรหัสแอดมิน: ' + pw + '\n(เปลี่ยนได้ที่เมนู พัสดุชาโทรี่ → ตั้ง / เปลี่ยนรหัสแอดมิน)';
