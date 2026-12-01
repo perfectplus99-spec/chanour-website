@@ -10,6 +10,9 @@ export default {
   BRAND_NAME: "SCN Screening",
   BRAND_TAGLINE: "รับสกรีนแก้วกาแฟ ชานมไข่มุก",
 
+  // ลิงก์หน้าเช็คเลขพัสดุที่พนักงานส่งให้ลูกค้า (ปุ่ม "คัดลอกข้อความส่งลูกค้า" ในหน้าพนักงาน)
+  PUBLIC_PARCEL_URL: "https://chanourth.com/scn/parcel/",
+
   // ช่องทางติดต่อ (เว้นว่างได้ ปุ่มนั้นจะไม่แสดง)
   LINE_URL: "",   // เช่น "https://lin.ee/xxxxxxx"
   PHONE: "",      // เช่น "081-234-5678"

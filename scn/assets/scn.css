@@ -1,0 +1,131 @@
+/* สไตล์ร่วมของหน้า SCN (หน้าลูกค้า /scn/parcel และหน้าพนักงาน /scn/staff) */
+/* ===== CI ของ SCN Screening (จากรูปปกเพจ) =====
+   เหลืองทอง = พื้นหลัก · ไล่สีเขียวน้ำทะเล→น้ำเงิน = ปุ่ม · CMYK (ชมพู ฟ้า เหลือง ดำ) = สีโลโก้ งานพิมพ์สกรีน */
+:root {
+  color-scheme: light;
+  --brand: #E7A813;        /* เหลืองทอง พื้นปกเพจ */
+  --brand-deep: #C98F05;
+  --teal: #1AB1B0;         /* ปุ่ม: ไล่จากสีนี้ */
+  --blue: #2B5C8B;         /* ...ไปสีนี้ */
+  --grad: linear-gradient(100deg, var(--teal), var(--blue));
+  --m: #E02C90; --c: #2BA6D5; --y: #F2E81C; --k: #111111;   /* สีโลโก้ */
+
+  --ink: #161310; --muted: #6E6556; --line: #EEE3C9; --paper: #FFFAEC; --card: #FFFFFF; --label: #FFF5D6;
+  --ok: #0B6F6C; --ok-soft: #DDF4F3; --wait: #8A5300; --wait-soft: #FFEFC2; --err: #B42318; --err-soft: #FDECEA;
+  --f-display: "Prompt", "Sukhumvit Set", "Thonburi", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Thai", "Sukhumvit Set", "Thonburi", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 18px; --wrap: 640px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 1rem; line-height: 1.65; display: flex; flex-direction: column; }
+h1, h2 { font-family: var(--f-display); line-height: 1.2; margin: 0; }
+p { margin: 0; }
+button, input { font: inherit; }
+svg { width: 20px; height: 20px; flex: none; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 8px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ----- แถบสี CMYK (แถบเทียบสีงานพิมพ์) ----- */
+.cmyk { display: grid; grid-template-columns: repeat(4, 1fr); height: 6px; }
+.cmyk i:nth-child(1) { background: var(--m); } .cmyk i:nth-child(2) { background: var(--c); }
+.cmyk i:nth-child(3) { background: var(--y); } .cmyk i:nth-child(4) { background: var(--k); }
+
+/* ----- ส่วนหัวสีเหลือง ----- */
+.hero { position: relative; overflow: hidden; background: var(--brand); color: var(--k); padding-top: env(safe-area-inset-top, 0px); padding-bottom: 76px; }
+.hero::before, .hero::after { content: ""; position: absolute; width: 150px; height: 110px; background: radial-gradient(circle, rgba(255,255,255,.55) 1.6px, transparent 2.2px) 0 0 / 11px 11px; pointer-events: none; }
+.hero::before { top: 74px; right: -8px; }
+.hero::after { bottom: 34px; left: -18px; width: 120px; height: 90px; }
+.hero .wrap { position: relative; z-index: 1; }
+.top { display: flex; align-items: center; gap: 12px; padding-block: 14px 6px; }
+.logo { width: 92px; height: auto; flex: none; filter: drop-shadow(0 2px 0 rgba(0,0,0,.12)); }
+.brand-name { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
+.brand-name small { display: block; font-family: var(--f-body); font-weight: 500; font-size: .85rem; color: #3D2F10; }
+.hero h1 { margin-top: 14px; font-size: clamp(2.3rem, 10vw, 3.3rem); font-weight: 800; letter-spacing: -.01em; color: var(--k);
+  text-shadow: 3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 6px 0 rgba(0,0,0,.14); }
+.pill { display: inline-block; margin-top: 12px; padding: 5px 16px; border-radius: 999px; background: var(--grad); color: #fff; font-family: var(--f-display); font-weight: 600; font-size: 1rem; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+
+main { flex: 1; margin-top: -52px; padding-bottom: 36px; position: relative; z-index: 2; }
+.search-card { background: var(--card); border-radius: var(--radius); padding: 18px; border: 2px solid var(--k); box-shadow: 0 6px 0 var(--k); }
+.search-card label { display: block; font-family: var(--f-display); font-weight: 600; margin-bottom: 8px; }
+.field { display: flex; gap: 8px; }
+.field input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 54px; padding: 0 14px; border: 2px solid var(--line); border-radius: 12px; font-size: 1.15rem; color: var(--ink); background: #fff; }
+.field input:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 25%, transparent); }
+.hint { color: var(--muted); font-size: .875rem; margin-top: 8px; }
+.msg { font-size: .95rem; margin-top: 10px; border-radius: 10px; }
+.msg:empty { display: none; }
+.msg.warn { background: var(--wait-soft); color: var(--wait); padding: 10px 12px; }
+.msg.error { background: var(--err-soft); color: var(--err); padding: 10px 12px; }
+.demo-note { margin-top: 12px; font-size: .85rem; background: var(--paper); border: 1px dashed var(--brand); padding: 8px 12px; border-radius: 10px; color: var(--muted); }
+.demo-note code { font-family: var(--f-mono); color: var(--ink); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 22px; border-radius: 999px; border: 2px solid transparent; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; text-decoration: none; cursor: pointer; transition: filter .15s ease, transform .1s ease; white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--grad) border-box; color: #fff; }
+.btn-primary:hover:not(:disabled) { filter: brightness(.93); }
+.btn-ghost { background: #fff; color: var(--blue); border-color: var(--line); }
+.btn-line { background: #06C755; color: #fff; }
+.btn-block { width: 100%; }
+.btn.loading { position: relative; color: transparent; }
+.btn.loading::after { content: ""; position: absolute; width: 20px; height: 20px; border: 2.5px solid #fff; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ----- ผลค้นหา ----- */
+#results { margin-top: 24px; display: grid; gap: 14px; }
+.count { color: var(--muted); font-size: .95rem; }
+.count b { color: var(--ink); }
+.parcel { position: relative; background: var(--card); border-radius: var(--radius); padding: 16px 16px 16px 20px; border: 1px solid var(--line); display: grid; gap: 10px; overflow: hidden; }
+.parcel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(var(--m) 0 25%, var(--c) 0 50%, var(--y) 0 75%, var(--k) 0); }
+.p-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.chip { font-family: var(--f-display); font-size: .85rem; font-weight: 600; padding: 3px 12px; border-radius: 999px; }
+.chip-ok { background: var(--ok-soft); color: var(--ok); }
+.chip-wait { background: var(--wait-soft); color: var(--wait); }
+.date { color: var(--muted); font-size: .9rem; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .9rem; color: var(--muted); }
+.p-meta b { color: var(--ink); font-weight: 600; }
+.p-items { font-family: var(--f-display); font-weight: 600; font-size: 1.08rem; }
+.qty { color: var(--muted); font-weight: 500; }
+.track { background: var(--label); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+.track.pending { background: var(--wait-soft); color: var(--wait); font-size: .95rem; }
+.carrier { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); font-weight: 600; color: var(--blue); }
+.tn { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tn code { font-family: var(--f-mono); font-size: 1.15rem; font-weight: 600; letter-spacing: .03em; white-space: nowrap; flex: 1 1 auto; }
+.copy { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--blue); background: #fff; color: var(--blue); font-family: var(--f-display); font-weight: 600; font-size: .9rem; cursor: pointer; }
+.copy svg { width: 18px; height: 18px; }
+.copy.done { border-color: var(--ok); color: var(--ok); }
+.muted { color: var(--muted); font-size: .9rem; }
+.note { display: flex; gap: 8px; font-size: .9rem; color: var(--muted); }
+.note svg { width: 18px; height: 18px; margin-top: 3px; color: var(--teal); }
+
+.empty { background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); padding: 28px 18px; text-align: center; display: grid; gap: 8px; justify-items: center; }
+.empty svg.big { width: 48px; height: 48px; color: var(--brand-deep); stroke-width: 1.5; }
+.empty p { color: var(--muted); }
+.row-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+
+.skeleton { background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); padding: 16px; display: grid; gap: 10px; }
+.skeleton span { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--paper), var(--line), var(--paper)); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+.skeleton span:nth-child(1) { width: 40%; } .skeleton span:nth-child(2) { width: 85%; } .skeleton span:nth-child(3) { height: 44px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.help { margin-top: 30px; display: grid; gap: 12px; }
+.help h2 { font-size: 1.1rem; font-weight: 700; }
+.help ul { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .95rem; display: grid; gap: 4px; }
+.contact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; }
+.contact .row-btns { justify-content: flex-start; margin: 0; }
+
+/* ----- ท้ายเว็บสีดำ (เหมือนแถบ SCREENING ในโลโก้) ----- */
+footer { background: var(--k); color: #fff; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding-top: 18px; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: .85rem; }
+footer b { font-family: var(--f-display); font-weight: 600; font-size: .95rem; }
+footer span { color: #CFC6B4; }
+
+@media (max-width: 420px) {
+  .field { flex-direction: column; }
+  .field input { flex: none; width: 100%; }
+  .field .btn { width: 100%; }
+  .logo { width: 78px; }
+}

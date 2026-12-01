@@ -101,3 +101,77 @@ test("dates and pre-checks", () => {
   assert.equal(precheck("0812345678"), "");
   assert.equal(precheck("SCN-0001"), "");
 });
+
+// ---------- staff page (doPost) ----------
+const fakeAuth = (password = "test-pass") => {
+  let fails = 0;
+  return { password: () => password, fails: () => fails, setFails: n => (fails = n), get count() { return fails; } };
+};
+const fakeStore = rows => ({
+  rows: () => rows,
+  append: v => { rows.push(v); return rows.length - 1; },
+  update: (i, v) => { rows[i] = v; },
+});
+const NOW = new Date(2026, 11, 1, 10, 0);
+
+test("staff password: unset, wrong, lockout after 10 tries, reset on success", () => {
+  assert.equal(gs.checkPassword("x", fakeAuth("")), "unset");
+  const a = fakeAuth();
+  assert.equal(gs.checkPassword("nope", a), "wrong");
+  assert.equal(gs.checkPassword("test-pass", a), "ok");
+  assert.equal(a.count, 0);
+  for (let i = 0; i < 10; i++) gs.checkPassword("nope", a);
+  assert.equal(gs.checkPassword("test-pass", a), "locked", "right password still locked out");
+  const r = gs.handleStaff({ action: "list", password: "bad" }, fakeStore([]), fakeAuth(), NOW);
+  assert.equal(r.ok, false);
+  assert.equal(r.error, "wrong");
+  assert.ok(!("orders" in r));
+});
+
+test("staff list shows full name/phone, newest first, skips blank rows", () => {
+  const rows = ROWS.map(r => [...r]);
+  const r = gs.handleStaff({ action: "list", password: "test-pass" }, fakeStore(rows), fakeAuth(), NOW);
+  assert.equal(r.ok, true);
+  assert.equal(r.orders.length, 4);
+  assert.equal(r.orders[0].order, "SCN-0002");
+  assert.equal(r.orders[0].name, "สมชาย ใจดี");
+  assert.equal(r.orders[0].phone, "081-234-5678");
+  assert.equal(r.orders.find(o => o.order === "SCN-0003").index, 2);
+});
+
+test("staff add: auto order number, today's date, phone tidied, formula text neutralised", () => {
+  const rows = ROWS.map(r => [...r]);
+  const r = gs.handleStaff({ action: "save", password: "test-pass", entry: { name: "=HYPERLINK(1)", phone: "0812223333", items: "แก้วใส", qty: "100 ใบ" } }, fakeStore(rows), fakeAuth(), NOW);
+  assert.equal(r.ok, true, JSON.stringify(r));
+  assert.equal(r.order.order, "SCN-0005");
+  assert.equal(r.order.date, "2026-12-01");
+  assert.equal(r.order.status, "preparing");
+  const row = rows[rows.length - 1];
+  assert.equal(row[2], "'=HYPERLINK(1)");
+  assert.equal(row[3], "081-222-3333");
+  // the new order is findable by the customer page
+  assert.equal(gs.searchRows(rows, "081-222-3333").results[0].order, "SCN-0005");
+});
+
+test("staff edit: add tracking to an existing row; stale row is refused", () => {
+  const rows = ROWS.map(r => [...r]);
+  const store = fakeStore(rows);
+  const entry = { date: "2026-11-28", order: "SCN-0002", name: "สมชาย ใจดี", phone: "0812345678", items: "แก้วช็อต", qty: "50", carrier: "Flash", tracking: "th 0123 4567 890a" };
+  const r = gs.handleStaff({ action: "save", password: "test-pass", index: 1, expectOrder: "SCN-0002", entry }, store, fakeAuth(), NOW);
+  assert.equal(r.ok, true, JSON.stringify(r));
+  assert.equal(rows[1][7], "TH01234567890A");
+  assert.equal(gs.searchRows(rows, "SCN-0002").results[0].status, "shipped");
+  const stale = gs.handleStaff({ action: "save", password: "test-pass", index: 1, expectOrder: "SCN-0099", entry }, store, fakeAuth(), NOW);
+  assert.equal(stale.error, "conflict");
+});
+
+test("staff validation", () => {
+  assert.ok(gs.cleanEntry({ name: "" }, NOW).error);
+  assert.ok(gs.cleanEntry({ name: "ก", phone: "123" }, NOW).error);
+  assert.ok(gs.cleanEntry({ name: "ก", tracking: "เลข" }, NOW).error);
+  assert.ok(gs.cleanEntry({ name: "ก", date: "31/12" }, NOW).error);
+  assert.equal(gs.cleanEntry({ name: "ก" }, NOW).values[3], "");
+  assert.equal(gs.nextOrderNo([]), "SCN-0001");
+  assert.equal(gs.nextOrderNo([[0, "SCN-9999"]]), "SCN-10000");
+  assert.equal(gs.prettyPhone("021234567"), "02-123-4567");
+});

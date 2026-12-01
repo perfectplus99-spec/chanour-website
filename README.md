@@ -15,4 +15,5 @@
 - หน้าเว็บ: `scn/parcel/` (ตั้งค่าที่ `scn/parcel/config.js`) · โค้ดในกูเกิลชีต: `scn/apps-script/Code.gs`
 - คู่มือติดตั้งและวิธีกรอกข้อมูล: [`scn/README.md`](scn/README.md)
 - ไม่อยู่ในเมนู และไม่ให้เครื่องมือค้นหาเก็บ (noindex + robots.txt)
-- ทดสอบ: `node --test tests/*.test.mjs` และ `node tests/scn-parcel.e2e.cjs`
+- หน้าพนักงานบันทึกเลขพัสดุ: `scn/staff/` (ต้องใส่รหัสผ่าน ตั้งรหัสในชีต ไม่อยู่ในโค้ด)
+- ทดสอบ: `node --test tests/*.test.mjs`, `node tests/scn-parcel.e2e.cjs` และ `node tests/scn-staff.e2e.cjs`

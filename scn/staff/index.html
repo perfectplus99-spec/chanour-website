@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>บันทึกเลขพัสดุ · SCN Screening (พนักงาน)</title>
+<meta name="theme-color" content="#E7A813">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 58V26Q4 4 32 4Q60 4 60 26V58Q60 62 56 62H8Q4 62 4 58Z' fill='%23F7E2A6'/%3E%3Cpath d='M9 54V27Q9 9 32 9Q55 9 55 27V54Q55 57 52 57H12Q9 57 9 54Z' fill='%23111'/%3E%3Cpath d='M11 42V27Q11 11 23 11.4V42Z' fill='%23E02C90'/%3E%3Cpath d='M23 11.4Q32 10.6 41 11.4V42H23Z' fill='%232BA6D5'/%3E%3Cpath d='M41 11.4Q53 11 53 27V42H41Z' fill='%23F2E81C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Alfa+Slab+One&text=SCNREIG&display=block">
+<link rel="stylesheet" href="../assets/scn.css">
+<style>
+  /* เฉพาะหน้าพนักงาน */
+  .hero.compact { padding-bottom: 64px; }
+  .hero.compact h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); margin-top: 8px; }
+  .hero.compact .logo { width: 72px; }
+  .top .spacer { flex: 1; }
+  .logout { background: rgba(255,255,255,.85); color: var(--k); border: 2px solid var(--k); min-height: 40px; padding: 0 14px; font-size: .9rem; }
+  .stack { display: grid; gap: 12px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .tabs button { border: 0; background: transparent; border-radius: 999px; min-height: 42px; font-family: var(--f-display); font-weight: 600; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--k); color: #fff; }
+  .tabs b { font-weight: 600; opacity: .8; }
+  .btn-icon { min-width: 54px; padding: 0; }
+  .parcel .p-head .edit { margin-left: auto; }
+  .btn-sm { min-height: 38px; padding: 0 14px; font-size: .9rem; }
+  .p-meta a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .actions .btn { flex: 1 1 auto; }
+  .track.pending { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+  dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 2px solid var(--k); border-radius: var(--radius); padding: 0; box-shadow: 0 6px 0 var(--k); color: var(--ink); background: var(--card); }
+  dialog::backdrop { background: rgba(20, 15, 5, .55); }
+  .dlg-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--brand); border-bottom: 2px solid var(--k); }
+  .dlg-head h2 { font-size: 1.2rem; }
+  .dlg-body { padding: 16px; display: grid; gap: 12px; }
+  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  .f label { display: block; font-family: var(--f-display); font-weight: 600; font-size: .95rem; margin-bottom: 4px; }
+  .f label small { font-family: var(--f-body); font-weight: 400; color: var(--muted); }
+  .f input, .f select, .f textarea { -webkit-appearance: none; appearance: none; width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; font-size: 1rem; color: var(--ink); background: #fff; }
+  .f select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161310' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 18px no-repeat; padding-right: 40px; }
+  .f textarea { min-height: 72px; resize: vertical; }
+  .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--teal); outline: none; }
+  .f .hint { margin-top: 4px; }
+  .with-btn { display: flex; gap: 8px; }
+  .with-btn input { flex: 1; min-width: 0; font-family: var(--f-mono); text-transform: uppercase; }
+  .dlg-foot { position: sticky; bottom: 0; display: flex; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); }
+  .dlg-foot .btn { flex: 1; }
+  #scanner video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; }
+  #scanner .dlg-body p { color: var(--muted); font-size: .9rem; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; width: min(520px, calc(100vw - 24px)); background: var(--k); color: #fff; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .toast span { flex: 1; }
+  .toast .btn { min-height: 40px; padding: 0 14px; font-size: .9rem; background: #fff; color: var(--k); }
+  .empty-list { text-align: center; color: var(--muted); padding: 24px 0; }
+  @media (max-width: 420px) {
+    .grid2 { grid-template-columns: minmax(0,1fr); }
+    .field.keep-row { flex-direction: row; }
+    .field.keep-row input { flex: 1; width: auto; }
+    .field.keep-row .btn { width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<section class="hero compact">
+  <div class="wrap">
+    <div class="top">
+      <svg class="logo" viewBox="0 0 220 152" role="img" aria-label="SCN Screening">
+        <defs><clipPath id="scn-in"><path d="M18 136V62Q18 20 110 18Q202 20 202 62V136Q202 142 196 142H24Q18 142 18 136Z"/></clipPath></defs>
+        <path d="M8 140V60Q8 9 110 8Q212 9 212 60V140Q212 150 202 150H18Q8 150 8 140Z" fill="#F7E2A6"/>
+        <g clip-path="url(#scn-in)">
+          <rect x="0" y="0" width="85" height="152" fill="#E02C90"/><rect x="85" y="0" width="59" height="152" fill="#2BA6D5"/>
+          <rect x="144" y="0" width="80" height="152" fill="#F2E81C"/><rect x="0" y="108" width="220" height="44" fill="#111"/>
+        </g>
+        <path d="M18 136V62Q18 20 110 18Q202 20 202 62V136Q202 142 196 142H24Q18 142 18 136Z" fill="none" stroke="#111" stroke-width="3"/>
+        <g font-family="Fredoka, 'Arial Rounded MT Bold', 'Arial Black', sans-serif" font-weight="500" font-size="84" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
+          <text x="53" y="101">S</text><text x="113" y="101">C</text><text x="172" y="101">N</text>
+        </g>
+        <text x="110" y="134" font-family="'Alfa Slab One', Rockwell, Georgia, serif" font-size="21" letter-spacing="1.5" fill="#fff" text-anchor="middle">SCREENING</text>
+      </svg>
+      <div class="brand-name"><span data-brand>SCN Screening</span><small>สำหรับพนักงาน</small></div>
+      <span class="spacer"></span>
+      <button class="btn logout" id="logout" type="button" hidden>ออกจากระบบ</button>
+    </div>
+    <h1>บันทึกเลขพัสดุ</h1>
+  </div>
+</section>
+
+<main class="wrap">
+  <form class="search-card" id="login" novalidate>
+    <label for="pw">รหัสผ่านพนักงาน</label>
+    <div class="field">
+      <input id="pw" name="pw" type="password" autocomplete="current-password" enterkeyhint="go" placeholder="ใส่รหัสผ่าน">
+      <button class="btn btn-primary" id="login-go" type="submit">เข้าสู่ระบบ</button>
+    </div>
+    <p class="msg" id="login-msg" role="status" aria-live="polite"></p>
+    <p class="demo-note" id="demo-note" hidden>โหมดตัวอย่าง ใส่รหัสอะไรก็ได้ ข้อมูลที่บันทึกจะไม่ถูกเก็บจริง</p>
+  </form>
+
+  <section id="app" class="stack" hidden>
+    <div class="search-card stack">
+      <button class="btn btn-primary btn-block" id="add" type="button">+ เพิ่มออเดอร์ใหม่</button>
+      <div class="field keep-row">
+        <input id="filter" type="search" placeholder="ค้นชื่อ เบอร์ ออเดอร์ หรือเลขพัสดุ" aria-label="ค้นหาในรายการ">
+        <button class="btn btn-ghost btn-icon" id="reload" type="button" aria-label="โหลดรายการใหม่" title="โหลดรายการใหม่"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="wait" aria-selected="true">รอเลขพัสดุ <b id="n-wait"></b></button>
+        <button type="button" role="tab" data-tab="all" aria-selected="false">ทั้งหมด <b id="n-all"></b></button>
+      </div>
+    </div>
+    <p class="msg" id="app-msg" role="status" aria-live="polite"></p>
+    <div id="list" class="stack" aria-live="polite"></div>
+  </section>
+</main>
+
+<dialog id="editor" aria-labelledby="ed-title">
+  <form id="entry" method="dialog" novalidate>
+    <div class="dlg-head"><h2 id="ed-title">เพิ่มออเดอร์ใหม่</h2><button class="btn btn-sm logout" type="button" data-close>ปิด</button></div>
+    <div class="dlg-body">
+      <div class="grid2">
+        <div class="f"><label for="e-date">วันที่</label><input id="e-date" name="date" type="date"></div>
+        <div class="f"><label for="e-order">เลขที่ออเดอร์</label><input id="e-order" name="order" autocapitalize="characters" placeholder="เว้นว่าง = ออกเลขให้เอง"></div>
+      </div>
+      <div class="f"><label for="e-name">ชื่อลูกค้า/ร้าน <small>(ต้องกรอก)</small></label><input id="e-name" name="name" required autocomplete="off"></div>
+      <div class="f"><label for="e-phone">เบอร์โทร <small>(ลูกค้าใช้เบอร์นี้ค้นหา)</small></label><input id="e-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="0812345678"></div>
+      <div class="grid2">
+        <div class="f"><label for="e-items">รายการสินค้า</label><input id="e-items" name="items" placeholder="แก้วใส 16 oz สกรีน 1 สี"></div>
+        <div class="f"><label for="e-qty">จำนวน</label><input id="e-qty" name="qty" placeholder="300 ใบ"></div>
+      </div>
+      <div class="f">
+        <label for="e-carrier">ขนส่ง</label>
+        <select id="e-carrier" name="carrierSel"></select>
+        <input id="e-carrier-other" name="carrierOther" placeholder="พิมพ์ชื่อขนส่ง" hidden style="margin-top:8px">
+      </div>
+      <div class="f">
+        <label for="e-tracking">เลขพัสดุ <small>(ใส่เมื่อส่งของแล้ว)</small></label>
+        <div class="with-btn">
+          <input id="e-tracking" name="tracking" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn btn-ghost btn-icon" id="scan" type="button" hidden aria-label="สแกนบาร์โค้ดเลขพัสดุ" title="สแกนบาร์โค้ด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button>
+        </div>
+      </div>
+      <div class="f"><label for="e-note">หมายเหตุถึงลูกค้า <small>(ลูกค้าเห็นข้อความนี้)</small></label><textarea id="e-note" name="note" rows="2"></textarea></div>
+      <p class="msg" id="ed-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn-ghost" type="button" data-close>ยกเลิก</button>
+      <button class="btn btn-primary" id="save" type="submit">บันทึก</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="scanner" aria-label="สแกนบาร์โค้ด">
+  <div class="dlg-head"><h2>สแกนเลขพัสดุ</h2><button class="btn btn-sm logout" type="button" data-close>ปิด</button></div>
+  <video id="cam" playsinline muted></video>
+  <div class="dlg-body"><p>ส่องกล้องไปที่บาร์โค้ดบนใบปะหน้าพัสดุ</p></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button class="btn" id="toast-copy" type="button" hidden>คัดลอกข้อความส่งลูกค้า</button></div>
+
+<footer>
+  <div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <b data-brand>SCN Screening</b>
+    <span>บริษัท เอสซีเอ็นกรุ๊ป168 จำกัด</span>
+  </div>
+</footer>
+
+<script type="module" src="./staff.js"></script>
+</body>
+</html>
