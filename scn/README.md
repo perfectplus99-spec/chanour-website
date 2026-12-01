@@ -101,13 +101,15 @@ https://<โดเมน>/scn/parcel/?q=0812345678
 ตอนนี้ ไปรษณีย์ไทย, Flash, KEX มีลิงก์ตรงไปเว็บขนส่ง ส่วนขนส่งอื่นไปที่ 17TRACK
 ถ้าได้ลิงก์ติดตามของขนส่งไหนมา ใส่ใน `url` ได้เลย
 
-## เปลี่ยนโลโก้และ CI (ทำภายหลัง)
+## โลโก้และ CI
 
-- **สี**: `parcel/index.html` ส่วน `:root` บนสุด แก้ `--brand`, `--brand-deep`, `--accent`, `--on-brand`
-- **โลโก้**: แทน `<div class="brand-mark">` ในส่วน `<header class="top">` ด้วย `<img src="...">`
-  และแก้ไอคอนแท็บ `<link rel="icon">`
-- **ฟอนต์**: ลิงก์ Google Fonts ใน `<head>` และ `--f-body`
-- **ชื่อ/สโลแกน**: `BRAND_NAME`, `BRAND_TAGLINE` ใน `config.js`
+ทำตามรูปปกเพจ Facebook ของ SCN Screening
+- **สี** (`parcel/index.html` ส่วน `:root` บนสุด): เหลืองทอง `#E7A813` เป็นพื้นหลัก · ปุ่มไล่สี `#1AB1B0` → `#2B5C8B`
+  · สีโลโก้ CMYK ชมพู `#E02C90` ฟ้า `#2BA6D5` เหลือง `#F2E81C` ดำ `#111111` ใช้ในแถบสีบน/ล่าง และขอบการ์ดพัสดุ
+- **โลโก้**: วาดใหม่เป็นไฟล์เวกเตอร์ `assets/scn-logo.svg` (ใช้ตัวอักษร Fredoka และ Alfa Slab One)
+  และฝังไว้ใน `parcel/index.html` ส่วน `svg.logo` · ถ้ามีไฟล์โลโก้ต้นฉบับ แทนที่ `<svg class="logo">…</svg>` ด้วย `<img class="logo" src="…">` ได้เลย
+- **ฟอนต์**: หัวข้อ Prompt (ตัวหนา ขอบขาวแบบสติกเกอร์เหมือนปกเพจ) · เนื้อหา IBM Plex Sans Thai
+- **ชื่อ/สโลแกน**: `BRAND_NAME`, `BRAND_TAGLINE` ใน `config.js` · ชื่อบริษัทท้ายเว็บอยู่ใน `index.html` ส่วน `<footer>`
 
 ## ทดสอบ
 

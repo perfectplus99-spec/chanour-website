@@ -6,9 +6,9 @@ export default {
   // ถ้าเว้นว่าง หน้าเว็บจะแจ้งว่าระบบยังไม่พร้อม (ดูตัวอย่างหน้าตาได้ที่ ?demo=1)
   API_URL: "",
 
-  // ชื่อที่แสดงบนหน้าเว็บ (เปลี่ยนเป็นโลโก้ภายหลังได้ที่ index.html ส่วน .brand)
-  BRAND_NAME: "SCN",
-  BRAND_TAGLINE: "โรงงานสกรีนแก้ว",
+  // ชื่อที่แสดงบนหน้าเว็บ (โลโก้อยู่ที่ index.html ส่วน svg.logo และไฟล์ scn/assets/scn-logo.svg)
+  BRAND_NAME: "SCN Screening",
+  BRAND_TAGLINE: "รับสกรีนแก้วกาแฟ ชานมไข่มุก",
 
   // ช่องทางติดต่อ (เว้นว่างได้ ปุ่มนั้นจะไม่แสดง)
   LINE_URL: "",   // เช่น "https://lin.ee/xxxxxxx"

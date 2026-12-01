@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 152" role="img" aria-label="SCN Screening">
+  <defs>
+    <clipPath id="scn-in"><path d="M18 136V62Q18 20 110 18Q202 20 202 62V136Q202 142 196 142H24Q18 142 18 136Z"/></clipPath>
+  </defs>
+  <path d="M8 140V60Q8 9 110 8Q212 9 212 60V140Q212 150 202 150H18Q8 150 8 140Z" fill="#F7E2A6"/>
+  <g clip-path="url(#scn-in)">
+    <rect x="0" y="0" width="85" height="152" fill="#E02C90"/>
+    <rect x="85" y="0" width="59" height="152" fill="#2BA6D5"/>
+    <rect x="144" y="0" width="80" height="152" fill="#F2E81C"/>
+    <rect x="0" y="108" width="220" height="44" fill="#111"/>
+  </g>
+  <path d="M18 136V62Q18 20 110 18Q202 20 202 62V136Q202 142 196 142H24Q18 142 18 136Z" fill="none" stroke="#111" stroke-width="3"/>
+  <g font-family="Fredoka, 'Arial Rounded MT Bold', 'Arial Black', sans-serif" font-weight="500" font-size="84" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
+    <text x="53" y="101">S</text><text x="113" y="101">C</text><text x="172" y="101">N</text>
+  </g>
+  <text x="110" y="134" font-family="'Alfa Slab One', 'Rockwell', Georgia, serif" font-size="21" letter-spacing="1.5" fill="#fff" text-anchor="middle">SCREENING</text>
+</svg>

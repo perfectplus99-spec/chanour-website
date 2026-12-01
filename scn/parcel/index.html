@@ -4,106 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>เช็คเลขพัสดุ · SCN โรงงานสกรีนแก้ว</title>
-<meta name="description" content="เช็คเลขพัสดุงานสกรีนแก้ว ด้วยเบอร์โทร เลขที่ออเดอร์ หรือเลขพัสดุ">
-<meta name="theme-color" content="#0F3B5F">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3B5F'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='%23fff'%3ESCN%3C/text%3E%3C/svg%3E">
+<title>เช็คเลขพัสดุ · SCN Screening รับสกรีนแก้ว</title>
+<meta name="description" content="เช็คเลขพัสดุงานสกรีนแก้วจาก SCN Screening ด้วยเบอร์โทร เลขที่ออเดอร์ หรือเลขพัสดุ">
+<meta name="theme-color" content="#E7A813">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 58V26Q4 4 32 4Q60 4 60 26V58Q60 62 56 62H8Q4 62 4 58Z' fill='%23F7E2A6'/%3E%3Cpath d='M9 54V27Q9 9 32 9Q55 9 55 27V54Q55 57 52 57H12Q9 57 9 54Z' fill='%23111'/%3E%3Cpath d='M11 42V27Q11 11 23 11.4V42Z' fill='%23E02C90'/%3E%3Cpath d='M23 11.4Q32 10.6 41 11.4V42H23Z' fill='%232BA6D5'/%3E%3Cpath d='M41 11.4Q53 11 53 27V42H41Z' fill='%23F2E81C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Alfa+Slab+One&text=SCNREIG&display=block">
 <style>
-  /* ===== CI ของ SCN: เปลี่ยนสีแบรนด์ตรงนี้ที่เดียว ===== */
+  /* ===== CI ของ SCN Screening (จากรูปปกเพจ) =====
+     เหลืองทอง = พื้นหลัก · ไล่สีเขียวน้ำทะเล→น้ำเงิน = ปุ่ม · CMYK (ชมพู ฟ้า เหลือง ดำ) = สีโลโก้ งานพิมพ์สกรีน */
   :root {
     color-scheme: light;
-    --brand: #0F3B5F;        /* สีหลัก (หัวเว็บ ปุ่ม) */
-    --brand-deep: #0A2A45;   /* สีหลักเข้ม (ตอนกดปุ่ม) */
-    --accent: #2BB3C0;       /* สีรอง (เส้นเน้น ไฮไลต์) */
-    --on-brand: #FFFFFF;     /* ตัวหนังสือบนสีหลัก */
+    --brand: #E7A813;        /* เหลืองทอง พื้นปกเพจ */
+    --brand-deep: #C98F05;
+    --teal: #1AB1B0;         /* ปุ่ม: ไล่จากสีนี้ */
+    --blue: #2B5C8B;         /* ...ไปสีนี้ */
+    --grad: linear-gradient(100deg, var(--teal), var(--blue));
+    --m: #E02C90; --c: #2BA6D5; --y: #F2E81C; --k: #111111;   /* สีโลโก้ */
 
-    --ink: #14202B; --muted: #5B6B78; --line: #DCE3EA; --paper: #F3F6F9; --card: #FFFFFF;
-    --ok: #13804A; --ok-soft: #E2F5EA; --wait: #A25A00; --wait-soft: #FFF1DC; --err: #B42318; --err-soft: #FDECEA;
+    --ink: #161310; --muted: #6E6556; --line: #EEE3C9; --paper: #FFFAEC; --card: #FFFFFF; --label: #FFF5D6;
+    --ok: #0B6F6C; --ok-soft: #DDF4F3; --wait: #8A5300; --wait-soft: #FFEFC2; --err: #B42318; --err-soft: #FDECEA;
+    --f-display: "Prompt", "Sukhumvit Set", "Thonburi", system-ui, sans-serif;
     --f-body: "IBM Plex Sans Thai", "Sukhumvit Set", "Thonburi", system-ui, sans-serif;
     --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    --radius: 16px; --wrap: 640px;
+    --radius: 18px; --wrap: 640px;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 1rem; line-height: 1.65; display: flex; flex-direction: column; }
-  h1, h2 { line-height: 1.25; margin: 0; }
+  h1, h2 { font-family: var(--f-display); line-height: 1.2; margin: 0; }
   p { margin: 0; }
   button, input { font: inherit; }
   svg { width: 20px; height: 20px; flex: none; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 8px; }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
-  /* ----- หัวเว็บ (ใส่โลโก้จริงแทน .brand-mark ภายหลัง) ----- */
-  .top { background: var(--brand); color: var(--on-brand); padding-top: env(safe-area-inset-top, 0px); }
-  .top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 14px; }
-  .brand-mark { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--on-brand); color: var(--brand); font-weight: 700; font-size: .95rem; letter-spacing: .04em; }
-  .brand-name { font-weight: 700; font-size: 1.25rem; line-height: 1.1; }
-  .brand-name small { display: block; font-weight: 500; font-size: .8rem; opacity: .8; }
+  /* ----- แถบสี CMYK (แถบเทียบสีงานพิมพ์) ----- */
+  .cmyk { display: grid; grid-template-columns: repeat(4, 1fr); height: 6px; }
+  .cmyk i:nth-child(1) { background: var(--m); } .cmyk i:nth-child(2) { background: var(--c); }
+  .cmyk i:nth-child(3) { background: var(--y); } .cmyk i:nth-child(4) { background: var(--k); }
 
-  .hero { background: var(--brand); color: var(--on-brand); padding-bottom: 72px; }
-  .hero .wrap { padding-top: 8px; }
-  .hero h1 { font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 700; }
-  .hero p { opacity: .85; margin-top: 4px; }
+  /* ----- ส่วนหัวสีเหลือง ----- */
+  .hero { position: relative; overflow: hidden; background: var(--brand); color: var(--k); padding-top: env(safe-area-inset-top, 0px); padding-bottom: 76px; }
+  .hero::before, .hero::after { content: ""; position: absolute; width: 150px; height: 110px; background: radial-gradient(circle, rgba(255,255,255,.55) 1.6px, transparent 2.2px) 0 0 / 11px 11px; pointer-events: none; }
+  .hero::before { top: 74px; right: -8px; }
+  .hero::after { bottom: 34px; left: -18px; width: 120px; height: 90px; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .top { display: flex; align-items: center; gap: 12px; padding-block: 14px 6px; }
+  .logo { width: 92px; height: auto; flex: none; filter: drop-shadow(0 2px 0 rgba(0,0,0,.12)); }
+  .brand-name { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
+  .brand-name small { display: block; font-family: var(--f-body); font-weight: 500; font-size: .85rem; color: #3D2F10; }
+  .hero h1 { margin-top: 14px; font-size: clamp(2.3rem, 10vw, 3.3rem); font-weight: 800; letter-spacing: -.01em; color: var(--k);
+    text-shadow: 3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 6px 0 rgba(0,0,0,.14); }
+  .pill { display: inline-block; margin-top: 12px; padding: 5px 16px; border-radius: 999px; background: var(--grad); color: #fff; font-family: var(--f-display); font-weight: 600; font-size: 1rem; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
 
-  main { flex: 1; margin-top: -56px; padding-bottom: 32px; }
-  .search-card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: 0 10px 30px rgba(15, 40, 60, .12); }
-  .search-card label { display: block; font-weight: 600; margin-bottom: 8px; }
+  main { flex: 1; margin-top: -52px; padding-bottom: 36px; position: relative; z-index: 2; }
+  .search-card { background: var(--card); border-radius: var(--radius); padding: 18px; border: 2px solid var(--k); box-shadow: 0 6px 0 var(--k); }
+  .search-card label { display: block; font-family: var(--f-display); font-weight: 600; margin-bottom: 8px; }
   .field { display: flex; gap: 8px; }
-  .field input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 52px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 1.1rem; color: var(--ink); background: #fff; }
-  .field input:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .field input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 54px; padding: 0 14px; border: 2px solid var(--line); border-radius: 12px; font-size: 1.15rem; color: var(--ink); background: #fff; }
+  .field input:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 25%, transparent); }
   .hint { color: var(--muted); font-size: .875rem; margin-top: 8px; }
   .msg { font-size: .95rem; margin-top: 10px; border-radius: 10px; }
   .msg:empty { display: none; }
   .msg.warn { background: var(--wait-soft); color: var(--wait); padding: 10px 12px; }
   .msg.error { background: var(--err-soft); color: var(--err); padding: 10px 12px; }
-  .demo-note { margin-top: 12px; font-size: .85rem; background: var(--paper); border: 1px dashed var(--line); padding: 8px 12px; border-radius: 10px; color: var(--muted); }
+  .demo-note { margin-top: 12px; font-size: .85rem; background: var(--paper); border: 1px dashed var(--brand); padding: 8px 12px; border-radius: 10px; color: var(--muted); }
   .demo-note code { font-family: var(--f-mono); color: var(--ink); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 12px; border: 1.5px solid transparent; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s ease, transform .1s ease; white-space: nowrap; }
-  .btn:active { transform: scale(.98); }
-  .btn:disabled { opacity: .55; cursor: not-allowed; }
-  .btn-primary { background: var(--brand); color: var(--on-brand); }
-  .btn-primary:hover:not(:disabled) { background: var(--brand-deep); }
-  .btn-ghost { background: #fff; color: var(--brand); border-color: var(--line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 22px; border-radius: 999px; border: 2px solid transparent; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; text-decoration: none; cursor: pointer; transition: filter .15s ease, transform .1s ease; white-space: nowrap; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primary { background: var(--grad) border-box; color: #fff; }
+  .btn-primary:hover:not(:disabled) { filter: brightness(.93); }
+  .btn-ghost { background: #fff; color: var(--blue); border-color: var(--line); }
   .btn-line { background: #06C755; color: #fff; }
   .btn-block { width: 100%; }
   .btn.loading { position: relative; color: transparent; }
-  .btn.loading::after { content: ""; position: absolute; width: 20px; height: 20px; border: 2.5px solid var(--on-brand); border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+  .btn.loading::after { content: ""; position: absolute; width: 20px; height: 20px; border: 2.5px solid #fff; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ----- ผลค้นหา ----- */
-  #results { margin-top: 20px; display: grid; gap: 14px; }
+  #results { margin-top: 24px; display: grid; gap: 14px; }
   .count { color: var(--muted); font-size: .95rem; }
   .count b { color: var(--ink); }
-  .parcel { background: var(--card); border-radius: var(--radius); padding: 16px; border: 1px solid var(--line); display: grid; gap: 10px; }
+  .parcel { position: relative; background: var(--card); border-radius: var(--radius); padding: 16px 16px 16px 20px; border: 1px solid var(--line); display: grid; gap: 10px; overflow: hidden; }
+  .parcel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(var(--m) 0 25%, var(--c) 0 50%, var(--y) 0 75%, var(--k) 0); }
   .p-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .chip { font-size: .85rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .chip { font-family: var(--f-display); font-size: .85rem; font-weight: 600; padding: 3px 12px; border-radius: 999px; }
   .chip-ok { background: var(--ok-soft); color: var(--ok); }
   .chip-wait { background: var(--wait-soft); color: var(--wait); }
   .date { color: var(--muted); font-size: .9rem; }
   .p-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .9rem; color: var(--muted); }
   .p-meta b { color: var(--ink); font-weight: 600; }
-  .p-items { font-weight: 600; font-size: 1.05rem; }
+  .p-items { font-family: var(--f-display); font-weight: 600; font-size: 1.08rem; }
   .qty { color: var(--muted); font-weight: 500; }
-  .track { background: var(--paper); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+  .track { background: var(--label); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
   .track.pending { background: var(--wait-soft); color: var(--wait); font-size: .95rem; }
-  .carrier { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--brand); }
+  .carrier { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); font-weight: 600; color: var(--blue); }
   .tn { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .tn code { font-family: var(--f-mono); font-size: 1.15rem; font-weight: 600; letter-spacing: .03em; white-space: nowrap; flex: 1 1 auto; }
-  .copy { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--brand); font-weight: 600; font-size: .9rem; cursor: pointer; }
+  .copy { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--blue); background: #fff; color: var(--blue); font-family: var(--f-display); font-weight: 600; font-size: .9rem; cursor: pointer; }
   .copy svg { width: 18px; height: 18px; }
   .copy.done { border-color: var(--ok); color: var(--ok); }
   .muted { color: var(--muted); font-size: .9rem; }
   .note { display: flex; gap: 8px; font-size: .9rem; color: var(--muted); }
-  .note svg { width: 18px; height: 18px; margin-top: 3px; color: var(--accent); }
+  .note svg { width: 18px; height: 18px; margin-top: 3px; color: var(--teal); }
 
   .empty { background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); padding: 28px 18px; text-align: center; display: grid; gap: 8px; justify-items: center; }
-  .empty svg.big { width: 48px; height: 48px; color: var(--muted); stroke-width: 1.5; }
+  .empty svg.big { width: 48px; height: 48px; color: var(--brand-deep); stroke-width: 1.5; }
   .empty p { color: var(--muted); }
   .row-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
 
@@ -112,33 +125,48 @@
   .skeleton span:nth-child(1) { width: 40%; } .skeleton span:nth-child(2) { width: 85%; } .skeleton span:nth-child(3) { height: 44px; }
   @keyframes shimmer { to { background-position: -200% 0; } }
 
-  .help { margin-top: 28px; display: grid; gap: 12px; }
-  .help h2 { font-size: 1.05rem; }
+  .help { margin-top: 30px; display: grid; gap: 12px; }
+  .help h2 { font-size: 1.1rem; font-weight: 700; }
   .help ul { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .95rem; display: grid; gap: 4px; }
   .contact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; }
   .contact .row-btns { justify-content: flex-start; margin: 0; }
 
-  footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  /* ----- ท้ายเว็บสีดำ (เหมือนแถบ SCREENING ในโลโก้) ----- */
+  footer { background: var(--k); color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding-top: 18px; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: .85rem; }
+  footer b { font-family: var(--f-display); font-weight: 600; font-size: .95rem; }
+  footer span { color: #CFC6B4; }
 
   @media (max-width: 420px) {
     .field { flex-direction: column; }
     .field input { flex: none; width: 100%; }
     .field .btn { width: 100%; }
+    .logo { width: 78px; }
   }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand-mark" aria-hidden="true" data-brand>SCN</div>
-    <div class="brand-name"><span data-brand>SCN</span><small data-tagline>โรงงานสกรีนแก้ว</small></div>
-  </div>
-</header>
-
+<div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <section class="hero">
   <div class="wrap">
+    <div class="top">
+      <svg class="logo" viewBox="0 0 220 152" role="img" aria-label="SCN Screening">
+        <defs><clipPath id="scn-in"><path d="M18 136V62Q18 20 110 18Q202 20 202 62V136Q202 142 196 142H24Q18 142 18 136Z"/></clipPath></defs>
+        <path d="M8 140V60Q8 9 110 8Q212 9 212 60V140Q212 150 202 150H18Q8 150 8 140Z" fill="#F7E2A6"/>
+        <g clip-path="url(#scn-in)">
+          <rect x="0" y="0" width="85" height="152" fill="#E02C90"/><rect x="85" y="0" width="59" height="152" fill="#2BA6D5"/>
+          <rect x="144" y="0" width="80" height="152" fill="#F2E81C"/><rect x="0" y="108" width="220" height="44" fill="#111"/>
+        </g>
+        <path d="M18 136V62Q18 20 110 18Q202 20 202 62V136Q202 142 196 142H24Q18 142 18 136Z" fill="none" stroke="#111" stroke-width="3"/>
+        <g font-family="Fredoka, 'Arial Rounded MT Bold', 'Arial Black', sans-serif" font-weight="500" font-size="84" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
+          <text x="53" y="101">S</text><text x="113" y="101">C</text><text x="172" y="101">N</text>
+        </g>
+        <text x="110" y="134" font-family="'Alfa Slab One', Rockwell, Georgia, serif" font-size="21" letter-spacing="1.5" fill="#fff" text-anchor="middle">SCREENING</text>
+      </svg>
+      <div class="brand-name"><span data-brand>SCN Screening</span><small data-tagline>รับสกรีนแก้วกาแฟ ชานมไข่มุก</small></div>
+    </div>
     <h1>เช็คเลขพัสดุ</h1>
-    <p>ดูสถานะการจัดส่งงานสกรีนแก้วของคุณ</p>
+    <p class="pill">ดูสถานะส่งงานสกรีนแก้วของคุณ</p>
   </div>
 </section>
 
@@ -170,7 +198,13 @@
   </section>
 </main>
 
-<footer>© <span data-brand>SCN</span> · <span data-tagline>โรงงานสกรีนแก้ว</span></footer>
+<footer>
+  <div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <b data-brand>SCN Screening</b>
+    <span>บริษัท เอสซีเอ็นกรุ๊ป168 จำกัด</span>
+  </div>
+</footer>
 
 <script type="module" src="./app.js"></script>
 </body>
