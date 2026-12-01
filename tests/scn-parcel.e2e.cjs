@@ -142,7 +142,7 @@ const ok = (cond, name) => { console.log((cond ? "PASS " : "FAIL ") + name); if 
     await page.waitForSelector(".parcel");
     ok((await page.$$(".parcel")).length === 3, "demo mode shows sample results");
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "scn-parcel-demo.png"), fullPage: true });
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    const overflow = await page.evaluate(() => window.innerWidth !== 390 || document.documentElement.scrollWidth > 390);
     ok(!overflow, "no horizontal scroll at phone width");
     await ctx.close();
   }
