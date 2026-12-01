@@ -40,7 +40,7 @@ const server = http.createServer((req, res) => {
 
 // ใช้ config.js จริง แต่เปลี่ยน API_URL (ว่าง = โหมดตัวอย่าง)
 async function withConfig(page, apiUrl) {
-  await page.route("**/parcel/config.js", async (route) => {
+  await page.route("**/parcel/config.js*", async (route) => {
     const body = fs.readFileSync(path.join(ROOT, "parcel", "config.js"), "utf8").replace(/API_URL: "[^"]*"/, `API_URL: "${apiUrl}"`);
     route.fulfill({ status: 200, contentType: "text/javascript", body });
   });
