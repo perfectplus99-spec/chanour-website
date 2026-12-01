@@ -18,7 +18,8 @@ const gs = require(path.join(tmp, "script.cjs"));
 
 const db = {
   rows: [gs.HEAD_ROWS,
-    ["ROLD1", new Date(Date.now() - 5 * 864e5), "chatory", "CTR0001", "CTR0001 · สาขานางรอง บุรีรัมย์", "flash", "TH0915EKX18T2D", 1, "ผงชาไทย 10 ถุง"]],
+    ["ROLD1", new Date(Date.now() - 5 * 864e5), "chatory", "CTR0001", "CTR0001 · สาขานางรอง บุรีรัมย์", "flash", "TH0915EKX18T2D", 1, "ผงชาไทย 10 ถุง"],
+    ["ROLD8", new Date(Date.now() - 8 * 864e5), "chatory", "CTR0001", "CTR0001 · สาขานางรอง บุรีรัมย์", "nim", "2312611099999", 1, "เก่ากว่า 7 วัน ต้องไม่แสดง"]],
   readRows: () => db.rows,
   readBranches: () => [["แบรนด์", "กุญแจสาขา", "ชื่อสาขา"], ...gs.DEFAULT_BRANCHES],
   appendRows: (r) => { db.rows = db.rows.concat(r); },
@@ -112,8 +113,8 @@ async function withApi(page) {
   assert.match(msg, /BEST Express · 2 กล่อง/);
   assert.match(msg, /1\) 66851006295154\n2\) 66851004295447/);
   assert.match(msg, /chatorythailand\.com\/parcel\/\?b=CTR0001/);
-  assert.equal(db.rows.length, 4, "2 rows appended to the sheet");
-  assert.equal(db.rows[2][7] + db.rows[3][7], 4);
+  assert.equal(db.rows.length, 5, "2 rows appended to the sheet");
+  assert.equal(db.rows[3][7] + db.rows[4][7], 4);
   await page.waitForFunction(() => document.querySelectorAll(".rec-item").length === 2);
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "admin-done.png"), fullPage: true });
 
@@ -126,7 +127,8 @@ async function withApi(page) {
   await withApi(page);
   await page.goto(base + "?b=CTR0001");
   await page.waitForSelector(".round");
-  assert.equal(await page.locator(".round").count(), 2);
+  assert.equal(await page.locator(".round").count(), 2, "round older than 7 days is hidden");
+  assert.doesNotMatch(await page.textContent("#rounds"), /2312611099999/);
   const first = page.locator(".round").first();
   assert.match(await first.textContent(), /BEST Express/);
   assert.match(await first.textContent(), /2 กล่อง/);
@@ -137,7 +139,7 @@ async function withApi(page) {
   await first.locator("button[data-copy]").first().click();
   await page.waitForSelector(".toast.show");
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "66851006295154");
-  assert.match(await page.textContent("#stats"), /2\s*รอบที่ส่ง/);
+  assert.match(await page.textContent("#stats"), /2\s*รอบใน 7 วัน/);
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "branch.png"), fullPage: true });
 
   // จำสาขาไว้: เปิดหน้า /parcel/ เปล่า ๆ ก็กลับมาที่สาขาเดิม
@@ -151,7 +153,7 @@ async function withApi(page) {
   // สาขาที่ยังไม่มีของ
   await page.goto(base + "?b=TR0003");
   await page.waitForSelector("#rounds .empty");
-  assert.match(await page.textContent("#rounds"), /ยังไม่มีพัสดุ/);
+  assert.match(await page.textContent("#rounds"), /ไม่มีพัสดุในช่วง 7 วัน/);
 
   // กว้างจอเดสก์ท็อป ไม่มีเลื่อนแนวนอนที่มือถือ
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
@@ -168,7 +170,7 @@ async function withApi(page) {
   await page.waitForSelector(".rec-item");
   await page.locator(".rec-item button[data-del]").first().click();
   await page.waitForFunction(() => document.querySelectorAll(".rec-item").length === 1);
-  assert.equal(db.rows.length, 2);
+  assert.equal(db.rows.length, 3, "newest round deleted, older rows (incl. >7 days) kept in the sheet");
   await page.close();
 
   assert.deepEqual(errors, [], "no page errors");

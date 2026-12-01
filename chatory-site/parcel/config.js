@@ -4,6 +4,9 @@ window.PARCEL_CONFIG = {
   // เว้นว่างไว้ = หน้าเว็บทำงานแบบ "ตัวอย่าง" ด้วยข้อมูลสมมติ ไม่บันทึกจริง
   API_URL: "https://script.google.com/macros/s/AKfycbwDguRdINsWak-DVfbDujL2OTZsT-srAhc7-aYgKBNiNJ5yAxJHKs6U-FOLyw6b-tvG/exec",
 
+  // แสดงเลขพัสดุย้อนหลังกี่วัน (ข้อมูลเก่ายังอยู่ในชีตครบ ไม่ถูกลบ)
+  SHOW_DAYS: 7,
+
   LINE_URL: "https://lin.ee/ZTb6A8g",
   LINE_ID: "@chatory168",
   PAGE_URL: "https://chatorythailand.com/parcel/",

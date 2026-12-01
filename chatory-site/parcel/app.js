@@ -10,6 +10,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var FACE = { chatory: "../assets/logo-face.webp", torii: "../assets/torii-face.webp" };
   var SHOW_ROUNDS = 10;
+  var SHOW_DAYS = Number(CFG.SHOW_DAYS) || 7;   // แสดงเฉพาะรอบที่ส่งภายในกี่วัน (ข้อมูลเก่ายังอยู่ในชีตครบ)
+
+  /** เก็บเฉพาะรอบที่บันทึกภายใน SHOW_DAYS วัน (รอบที่ไม่มีวันที่ยังแสดงไว้ เพื่อไม่ให้ข้อมูลหาย) */
+  function recent(rounds) {
+    var since = Date.now() - SHOW_DAYS * 864e5;
+    return (rounds || []).filter(function (r) { return !r.at || r.at >= since; });
+  }
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -152,7 +159,7 @@
         if (res.error === "unknown_branch") store("parcel.branch", null);
         return;
       }
-      current = { key: res.branch.key, branch: res.branch, rounds: res.rounds || [] };
+      current = { key: res.branch.key, branch: res.branch, rounds: recent(res.rounds) };
       store("parcel.branch", res.branch.key);
       renderResult();
     });
@@ -165,12 +172,13 @@
     $("bFace").src = FACE[b.brand] || FACE.chatory;
     document.title = title(b) + " · เช็คเลขพัสดุ ชาโทรี่";
     var boxes = rounds.reduce(function (s, r) { return s + (r.boxes || r.numbers.length); }, 0);
-    $("stats").innerHTML = "<div><b>" + rounds.length + "</b><span>รอบที่ส่ง</span></div><div><b>" + boxes + "</b><span>กล่องทั้งหมด</span></div><div><b>" + (rounds[0] ? rel(rounds[0].at) : "-") + "</b><span>ส่งล่าสุด</span></div>";
+    $("stats").innerHTML = "<div><b>" + rounds.length + "</b><span>รอบใน " + SHOW_DAYS + " วัน</span></div><div><b>" + boxes + "</b><span>กล่องใน " + SHOW_DAYS + " วัน</span></div><div><b>" + (rounds[0] ? rel(rounds[0].at) : "-") + "</b><span>ส่งล่าสุด</span></div>";
     if (!rounds.length) {
-      $("rounds").innerHTML = '<div class="card empty"><img src="' + (FACE[b.brand] || FACE.chatory) + '" alt="" width="92" height="92"><b>ยังไม่มีพัสดุส่งถึงสาขานี้</b>เมื่อทีมงานส่งของ เลขพัสดุจะขึ้นที่หน้านี้</div>';
+      $("rounds").innerHTML = '<div class="card empty"><img src="' + (FACE[b.brand] || FACE.chatory) + '" alt="" width="92" height="92"><b>ไม่มีพัสดุในช่วง ' + SHOW_DAYS + ' วันที่ผ่านมา</b>เมื่อทีมงานส่งของ เลขพัสดุจะขึ้นที่หน้านี้ และแสดงไว้ ' + SHOW_DAYS + ' วัน</div>';
       return;
     }
     var html = rounds.slice(0, shown).map(roundHtml).join("");
+    html += '<p class="muted" style="text-align:center;margin-top:14px">แสดงเฉพาะพัสดุที่ส่งภายใน ' + SHOW_DAYS + ' วันล่าสุด</p>';
     if (rounds.length > shown) html += '<div style="text-align:center;margin-top:16px"><button class="btn btn-outline" type="button" data-act="more">ดูรอบก่อนหน้า (' + (rounds.length - shown) + ")</button></div>";
     $("rounds").innerHTML = html;
   }
@@ -330,7 +338,8 @@
     loading($("recent"));
     api("recent", { password: adminPw }, true).then(function (res) {
       if (!res.ok) { $("recent").innerHTML = '<p class="msg err">' + esc(errText(res.error)) + "</p>"; return; }
-      if (!res.rounds.length) { $("recent").innerHTML = '<p class="muted">ยังไม่มีรายการ</p>'; return; }
+      res.rounds = recent(res.rounds);
+      if (!res.rounds.length) { $("recent").innerHTML = '<p class="muted">ไม่มีรายการในช่วง ' + SHOW_DAYS + ' วันที่ผ่านมา</p>'; return; }
       $("recent").innerHTML = res.rounds.map(function (r) {
         var info = title(r) + " · " + r.numbers.length + " กล่อง";
         return '<div class="rec-item"><div class="t"><b>' + esc(title(r)) + " <code>" + esc(r.key) + "</code></b><small>" + esc(when(r.at) + " " + clock(r.at)) + " · " + esc(carrier(r.carrier).name) + " · " + r.numbers.length + " กล่อง</small><small><code>" + esc(r.numbers.join(", ")) + "</code></small></div>" +
