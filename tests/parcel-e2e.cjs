@@ -38,11 +38,16 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 
-async function withApi(page) {
+// ใช้ config.js จริง แต่เปลี่ยน API_URL (ว่าง = โหมดตัวอย่าง)
+async function withConfig(page, apiUrl) {
   await page.route("**/parcel/config.js", async (route) => {
-    const body = fs.readFileSync(path.join(ROOT, "parcel", "config.js"), "utf8").replace('API_URL: ""', `API_URL: "${API}"`);
+    const body = fs.readFileSync(path.join(ROOT, "parcel", "config.js"), "utf8").replace(/API_URL: "[^"]*"/, `API_URL: "${apiUrl}"`);
     route.fulfill({ status: 200, contentType: "text/javascript", body });
   });
+}
+
+async function withApi(page) {
+  await withConfig(page, API);
   await page.route(API + "**", async (route) => {
     const req = route.request();
     const p = req.method() === "POST" ? JSON.parse(req.postData() || "{}") : Object.fromEntries(new URL(req.url()).searchParams);
@@ -61,6 +66,7 @@ async function withApi(page) {
 
   // ---------- 1) โหมดตัวอย่าง (ยังไม่ตั้ง API_URL) ----------
   let page = await ctx.newPage();
+  await withConfig(page, "");
   await page.goto(base);
   await page.waitForSelector(".bitem");
   assert.ok(await page.isVisible("#demoNote"), "demo banner shown");

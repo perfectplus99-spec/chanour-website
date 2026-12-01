@@ -2,7 +2,7 @@
 window.PARCEL_CONFIG = {
   // ลิงก์เว็บแอปของ Apps Script (Deploy → Web app → URL ที่ลงท้าย /exec)
   // เว้นว่างไว้ = หน้าเว็บทำงานแบบ "ตัวอย่าง" ด้วยข้อมูลสมมติ ไม่บันทึกจริง
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbwDguRdINsWak-DVfbDujL2OTZsT-srAhc7-aYgKBNiNJ5yAxJHKs6U-FOLyw6b-tvG/exec",
 
   LINE_URL: "https://lin.ee/ZTb6A8g",
   LINE_ID: "@chatory168",
