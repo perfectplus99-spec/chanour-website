@@ -159,6 +159,7 @@ input[type=text],input[type=password]{background:var(--soft);border:2px solid va
         <button class="btn ghost small" id="changeWho" type="button">เปลี่ยนชื่อ</button>
       </div>
       <p class="hint">คุณมีดาวได้ <b>1 ดวง</b> เลือกได้เพียง <b>1 คน</b> ที่คุณเห็นว่าไอเดียดีที่สุด (1 โหวต = 1 คะแนน)</p>
+      <p class="banner" id="revote" hidden>คุณโหวตเดือนนี้ไปแล้ว ถ้าส่งใหม่ โหวตใหม่จะแทนที่โหวตเดิม</p>
       <div class="people picks" id="pickGrid"></div>
       <p class="chosen" id="chosen"></p>
       <div class="row"><button class="btn" id="submitVote" type="button" disabled>ส่งโหวต</button><span class="msg" id="voteMsg"></span></div>
@@ -222,6 +223,7 @@ input[type=text],input[type=password]{background:var(--soft);border:2px solid va
     </div>
   </section>
 </main>
+<script src="config.js"></script>
 <script>
 {
 const PEOPLE=[["p01","แพม","ฝ่ายบัญชี"],["p02","พี่แต","ฝ่ายบัญชี"],["p03","เดย์","ฝ่ายเทคโนโลยีสารสนเทศ"],["p04","แพรว","ฝ่ายออกแบบและตัดต่อ"],
@@ -229,12 +231,14 @@ const PEOPLE=[["p01","แพม","ฝ่ายบัญชี"],["p02","พี�
  ["p09","แต๋ม","ฝ่ายขาย"],["p10","แตง","ฝ่ายจัดซื้อ"],["p11","เฟิร์น","คลังสินค้า"],["p12","ด้า","คลังสินค้า"]
 ].map(([id,name,dept])=>({id,name,dept,img:"img/"+id+".webp"}));
 const P=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
-const CODE="168", VOTE_PTS=1, EXEC_PTS=3;
+const CFG=window.VOTE_CONFIG||{},API=String(CFG.API_URL||"").trim();
+const LOCAL_CODE=API?"":String(CFG.LOCAL_CODE||""), VOTE_PTS=1, EXEC_PTS=3, POLL_MS=8000;
 const TH=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const S={month:"",votes:[],execPick:null,config:null,voter:null,draft:null,execDraft:null,execDirty:false,execOn:false,isOwner:false,thanks:false};
-try{S.execOn=sessionStorage.getItem("vt-exec")==="1"}catch(e){}
+const S={month:"",voters:[],counts:null,execPick:null,config:null,voter:null,draft:null,execDraft:null,execDirty:false,execOn:false,code:"",thanks:false,loaded:!API};
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
+if(API){S.code=ss.get("vt-code")||"";S.execOn=!!S.code}else S.execOn=ss.get("vt-exec")==="1";
 
 const now=new Date(),mk=(y,m)=>y+"-"+String(m+1).padStart(2,"0");
 const months=[];for(let d=-3;d<=2;d++){const t=new Date(now.getFullYear(),now.getMonth()+d,1);months.push(mk(t.getFullYear(),t.getMonth()))}
@@ -247,24 +251,36 @@ const revealed=()=>!!(S.config&&S.config.revealed);
 const vKey=v=>v.voterId||("g-"+[...v.voter].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7).toString(36));
 const docId=(m,v)=>m+"__"+vKey(v);
 const validPick=id=>id&&P[id]&&presenters().includes(id)?id:null;
-
-// ---------- storage: shared db, or this device only ----------
-let db=null,unsubs=[];
-const LS="vote-tool-v2";
-const local={read(){try{return JSON.parse(localStorage.getItem(LS))||{votes:{},exec:{},config:{}}}catch(e){return{votes:{},exec:{},config:{}}}},
- write(d){try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}}};
 const setExec=pick=>{S.execPick=pick||null;if(!S.execDirty)S.execDraft=S.execPick};
+
+// ---------- storage: shared Google Sheet (API_URL in config.js), or this device only ----------
+const LS="vote-tool-v2";
+const local={read(){try{return JSON.parse(localStorage.getItem(LS))||{votes:{},exec:{},config:{},mine:{}}}catch(e){return{votes:{},exec:{},config:{},mine:{}}}},
+ write(d){try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}}};
+async function call(action,data){
+ const r=await fetch(API,{method:"POST",body:JSON.stringify({month:S.month,code:S.code||"",...data,action})});
+ const j=await r.json();
+ if(!j.ok){const e=new Error(j.error||"error");e.code=j.error;throw e}
+ return j;
+}
 const store={
- subscribe(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];const m=S.month;
-  if(!db){const d=local.read();S.votes=Object.entries(d.votes).filter(([,v])=>v.month===m).map(([id,v])=>({id,...v}));setExec(d.exec[m]&&d.exec[m].pick);S.config=d.config[m]||null;render();return}
-  unsubs.push(db.collection("votes").where("month","==",m).onSnapshot(q=>{S.votes=q.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
-  unsubs.push(db.doc("exec/"+m).onSnapshot(s=>{setExec(s.exists?s.data().pick:null);render()},()=>{}));
-  unsubs.push(db.doc("config/"+m).onSnapshot(s=>{S.config=s.exists?s.data():null;render()},()=>{}));
+ async load(){
+  if(API){const m=S.month,j=await call("state",{});if(m!==S.month)return;
+   S.voters=j.voters||[];S.config=j.config||null;S.counts=j.results?j.results.counts||{}:null;setExec(j.results?j.results.exec:null);
+   if(S.code&&!j.exec)endExec("รหัสผู้บริหารเปลี่ยนแล้ว กรุณาเข้าห้องใหม่");
+   S.loaded=true;netState(true);
+  }else{const d=local.read(),m=S.month;
+   S.voters=Object.entries(d.votes).filter(([,v])=>v.month===m).map(([id,v])=>({id,...v}));
+   S.counts={};for(const v of S.voters)if(v.pick)S.counts[v.pick]=(S.counts[v.pick]||0)+1;
+   setExec(d.exec[m]&&d.exec[m].pick);S.config=d.config[m]||null}
+  render();
  },
- async saveVote(id,data){if(db)return db.doc("votes/"+id).set(data);const d=local.read();d.votes[id]=data;local.write(d);this.subscribe()},
- async delVote(id){if(db)return db.doc("votes/"+id).delete();const d=local.read();delete d.votes[id];local.write(d);this.subscribe()},
- async saveExec(pick){const data={pick:pick||null,at:Date.now()};if(db)return db.doc("exec/"+S.month).set(data);const d=local.read();d.exec[S.month]=data;local.write(d);this.subscribe()},
- async saveConfig(c){if(db)return db.doc("config/"+S.month).set(c);const d=local.read();d.config[S.month]=c;local.write(d);this.subscribe()}
+ async saveVote(id,data){if(API)await call("vote",{id,voter:data.voter,voterId:data.voterId,pick:data.pick});else{const d=local.read();d.votes[id]={month:S.month,...data,at:Date.now()};local.write(d)}
+  const d=local.read();d.mine=d.mine||{};d.mine[id]=data.pick;local.write(d);await this.load().catch(()=>{})},
+ async delVote(id){if(API)await call("del",{id});else{const d=local.read();delete d.votes[id];local.write(d)}await this.load()},
+ async saveExec(pick){if(API)await call("exec",{pick:pick||""});else{const d=local.read();d.exec[S.month]={pick:pick||null,at:Date.now()};local.write(d)}await this.load()},
+ async saveConfig(c){if(API)await call("config",{presenters:c.presenters,revealed:!!c.revealed});else{const d=local.read();d.config[S.month]=c;local.write(d)}await this.load()},
+ async login(code){if(!API)return !!LOCAL_CODE&&code===LOCAL_CODE;await call("login",{code});return true}
 };
 
 // ---------- rendering ----------
@@ -276,22 +292,22 @@ function renderScore(){
  if(!v||S.thanks)return;
  const list=presenters().filter(id=>id!==v.voterId);
  if(S.draft&&!list.includes(S.draft))S.draft=null;
- const existing=S.votes.find(x=>x.id===docId(S.month,v));
- $("scoreTitle").textContent="สวัสดี "+v.voter+" ไอเดียของใครดีที่สุด?"+(existing?" (แก้ไขโหวตเดิม)":"");
- $("pickGrid").innerHTML=list.length?list.map(id=>chip(P[id],"data-pick",S.draft===id,"img/prop-star.webp")).join(""):`<p class="hint">ยังไม่มีผู้นำเสนอในเดือนนี้</p>`;
+ const existing=S.voters.find(x=>x.id===docId(S.month,v));
+ $("scoreTitle").textContent="สวัสดี "+v.voter+" ไอเดียของใครดีที่สุด?";
+ $("revote").hidden=!existing;
+ $("pickGrid").innerHTML=!S.loaded?`<p class="hint">กำลังโหลด…</p>`:list.length?list.map(id=>chip(P[id],"data-pick",S.draft===id,"img/prop-star.webp")).join(""):`<p class="hint">ยังไม่มีผู้นำเสนอในเดือนนี้</p>`;
  $("chosen").innerHTML=S.draft?`ดาวของคุณมอบให้ <b>${esc(P[S.draft].name)}</b>`:"ยังไม่ได้เลือก แตะการ์ดเพื่อมอบดาว 1 ดวง";
  $("submitVote").disabled=!S.draft;
 }
 function tally(){
- const ex=validPick(S.execPick);
- return presenters().map(id=>{let n=0;for(const v of S.votes)if(v.pick===id)n++;
-  const x=ex===id?EXEC_PTS:0,e=n*VOTE_PTS;return{p:P[id],e,n,x,t:e+x}})
+ const ex=validPick(S.execPick),c=S.counts||{};
+ return presenters().map(id=>{const n=Number(c[id])||0,x=ex===id?EXEC_PTS:0,e=n*VOTE_PTS;return{p:P[id],e,n,x,t:e+x}})
  .sort((a,b)=>b.t-a.t||b.x-a.x||a.p.name.localeCompare(b.p.name,"th"));
 }
 function renderResults(){
- const show=revealed()||S.execOn;
+ const show=(revealed()||S.execOn)&&S.counts!==null;
  $("waiting").hidden=show;$("results").hidden=!show;
- $("waitCount").textContent=S.votes.length?`ตอนนี้มีผู้โหวตแล้ว ${S.votes.length} คน`:"ยังไม่มีผู้โหวตในเดือนนี้";
+ $("waitCount").textContent=!S.loaded?"กำลังโหลด…":S.voters.length?`ตอนนี้มีผู้โหวตแล้ว ${S.voters.length} คน`:"ยังไม่มีผู้โหวตในเดือนนี้";
  if(!show)return;
  const T=tally(),top=T[0],max=Math.max(1,...T.map(r=>r.t));
  const tie=top&&T.filter(r=>r.t===top.t&&r.x===top.x).length>1;
@@ -311,52 +327,57 @@ function renderExec(){
  const saved=validPick(S.execPick);
  $("execChosen").innerHTML=pick?`มงกุฎมอบให้ <b>${esc(P[pick].name)}</b>`+(pick!==saved?" (ยังไม่ได้บันทึก)":" · บันทึกแล้ว"):(saved?"ยกเลิกมงกุฎ (ยังไม่ได้บันทึก)":"ยังไม่ได้มอบมงกุฎ");
  $("reveal").checked=revealed();
- $("vCount").textContent=`(${S.votes.length} คน)`;
- $("vList").innerHTML=S.votes.length?S.votes.slice().sort((a,b)=>(a.at||0)-(b.at||0)).map(v=>`<div class="vrow"><span>${esc(v.voter)}</span><button class="btn ghost small" type="button" data-del="${esc(v.id)}">ลบ</button></div>`).join(""):`<p class="hint">ยังไม่มีผู้โหวต</p>`;
+ $("vCount").textContent=`(${S.voters.length} คน)`;
+ $("vList").innerHTML=S.voters.length?S.voters.slice().sort((a,b)=>(a.at||0)-(b.at||0)).map(v=>`<div class="vrow"><span>${esc(v.voter)}</span><button class="btn ghost small" type="button" data-del="${esc(v.id)}">ลบ</button></div>`).join(""):`<p class="hint">ยังไม่มีผู้โหวต</p>`;
 }
 function render(){renderWho();renderScore();renderResults();renderExec()}
+function netState(ok){const b=$("banner");if(ok){if(API)b.hidden=true}else{b.hidden=false;b.textContent="เชื่อมต่อระบบโหวตไม่ได้ กำลังลองใหม่… ตรวจสอบอินเทอร์เน็ต"}}
 
 function showTab(t){for(const k of["vote","res","exec"]){$("t-"+k).setAttribute("aria-selected",k===t);$("v-"+k).hidden=k!==t}render()}
 $("t-vote").onclick=()=>showTab("vote");$("t-res").onclick=()=>showTab("res");$("t-exec").onclick=()=>showTab("exec");
 
 // ---------- voting ----------
-function pickVoter(v){S.voter=v;S.thanks=false;const ex=S.votes.find(x=>x.id===docId(S.month,v));S.draft=ex&&ex.pick||null;$("voteMsg").textContent="";render();window.scrollTo({top:$("score").offsetTop-20,behavior:"smooth"})}
+function pickVoter(v){S.voter=v;S.thanks=false;const mine=(local.read().mine||{})[docId(S.month,v)];S.draft=mine||null;$("voteMsg").textContent="";render();window.scrollTo({top:$("score").offsetTop-20,behavior:"smooth"})}
 $("whoGrid").onclick=e=>{const b=e.target.closest("[data-who]");if(b){const p=P[b.dataset.who];pickVoter({voter:p.name,voterId:p.id})}};
 $("otherForm").onsubmit=e=>{e.preventDefault();const n=$("otherName").value.trim();if(n){pickVoter({voter:n,voterId:null});$("otherName").value=""}};
 $("changeWho").onclick=()=>{S.voter=null;S.draft=null;render()};
 $("pickGrid").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;S.draft=b.dataset.pick;renderScore()};
 $("submitVote").onclick=async()=>{const v=S.voter;if(!S.draft||S.draft===v.voterId)return;
  $("submitVote").disabled=true;$("voteMsg").className="msg";$("voteMsg").textContent="กำลังส่ง…";
- try{await store.saveVote(docId(S.month,v),{month:S.month,voter:v.voter,voterId:v.voterId,pick:S.draft,at:Date.now()});S.thanks=true;render()}
- catch(err){$("voteMsg").className="msg err";$("voteMsg").textContent="ส่งไม่สำเร็จ บัญชีนี้อาจไม่มีสิทธิ์บันทึก ลองใหม่อีกครั้ง";$("submitVote").disabled=false}};
+ try{await store.saveVote(docId(S.month,v),{voter:v.voter,voterId:v.voterId,pick:S.draft});S.thanks=true;$("voteMsg").textContent="";render()}
+ catch(err){$("voteMsg").className="msg err";$("voteMsg").textContent=err.code==="bad_pick"?"เลือกคนนี้ไม่ได้แล้ว รายชื่อผู้นำเสนอเพิ่งเปลี่ยน ลองเลือกใหม่":"ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่";$("submitVote").disabled=false;store.load().catch(()=>{})}};
 $("nextVoter").onclick=()=>{S.voter=null;S.draft=null;S.thanks=false;render();window.scrollTo({top:0,behavior:"smooth"})};
-$("month").onchange=()=>{S.month=$("month").value;S.voter=null;S.draft=null;S.thanks=false;S.execDirty=false;S.execDraft=null;store.subscribe()};
+$("month").onchange=()=>{S.month=$("month").value;S.voter=null;S.draft=null;S.thanks=false;S.execDirty=false;S.execDraft=null;S.loaded=!API;render();refresh()};
 
 // ---------- executive ----------
-$("lockForm").onsubmit=e=>{e.preventDefault();if($("code").value===CODE){S.execOn=true;try{sessionStorage.setItem("vt-exec","1")}catch(_){};$("code").value="";$("lockMsg").textContent="";if(!S.execDirty)S.execDraft=S.execPick;render()}
- else{$("lockMsg").textContent="รหัสไม่ถูกต้อง";const c=$("lockCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}};
-$("logout").onclick=()=>{S.execOn=false;try{sessionStorage.removeItem("vt-exec")}catch(_){};render()};
-const ownerNote=()=>db&&!S.isOwner?"บันทึกไม่ได้: ต้องเปิดหน้านี้ด้วยบัญชีของผู้บริหาร (เจ้าของหน้า)":"บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง";
+function endExec(msg){S.execOn=false;S.code="";ss.set("vt-code",null);ss.set("vt-exec",null);$("lockMsg").textContent=msg||""}
+$("lockForm").onsubmit=async e=>{e.preventDefault();const code=$("code").value.trim();if(!code)return;
+ const btn=$("lockForm").querySelector("button");btn.disabled=true;$("lockMsg").textContent=API?"กำลังตรวจสอบ…":"";
+ let ok=false,why="รหัสไม่ถูกต้อง";
+ try{ok=await store.login(code)}catch(err){why=err.code==="locked"?"ใส่รหัสผิดหลายครั้ง ระบบล็อกไว้ 10 นาที":err.code==="bad_code"?"รหัสไม่ถูกต้อง":"เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง"}
+ btn.disabled=false;
+ if(ok){S.execOn=true;if(API){S.code=code;ss.set("vt-code",code)}else ss.set("vt-exec","1");$("code").value="";$("lockMsg").textContent="";S.execDirty=false;render();refresh()}
+ else{$("lockMsg").textContent=why;const c=$("lockCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}};
+$("logout").onclick=()=>{endExec();S.counts=API?null:S.counts;render();refresh()};
+const errMsg=err=>err&&err.code==="bad_code"?"รหัสผู้บริหารไม่ถูกต้อง กรุณาออกแล้วเข้าห้องใหม่":"บันทึกไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่";
 $("execGrid").onclick=e=>{const b=e.target.closest("[data-crown]");if(!b)return;const id=b.dataset.crown;S.execDraft=validPick(S.execDraft)===id?null:id;S.execDirty=true;$("execMsg").textContent="";renderExec()};
 $("saveExec").onclick=async()=>{$("execMsg").className="msg";$("execMsg").textContent="กำลังบันทึก…";
- try{await store.saveExec(validPick(S.execDraft));S.execDirty=false;$("execMsg").className="msg ok";$("execMsg").textContent="บันทึกแล้ว";renderExec()}catch(err){$("execMsg").className="msg err";$("execMsg").textContent=ownerNote()}};
+ try{const pick=validPick(S.execDraft);S.execDirty=false;await store.saveExec(pick);$("execMsg").className="msg ok";$("execMsg").textContent="บันทึกแล้ว";renderExec()}catch(err){S.execDirty=true;$("execMsg").className="msg err";$("execMsg").textContent=errMsg(err)}};
 $("presGrid").onclick=async e=>{const b=e.target.closest("[data-pres]");if(!b)return;const id=b.dataset.pres;let pr=presenters();pr=pr.includes(id)?pr.filter(x=>x!==id):PEOPLE.map(p=>p.id).filter(x=>x===id||pr.includes(x));
- try{await store.saveConfig({presenters:pr,revealed:revealed()})}catch(err){$("execMsg").className="msg err";$("execMsg").textContent=ownerNote()}};
-$("reveal").onchange=async()=>{try{await store.saveConfig({presenters:presenters(),revealed:$("reveal").checked})}catch(err){$("reveal").checked=revealed();$("execMsg").className="msg err";$("execMsg").textContent=ownerNote()}};
+ b.disabled=true;try{await store.saveConfig({presenters:pr,revealed:revealed()})}catch(err){$("execMsg").className="msg err";$("execMsg").textContent=errMsg(err)}b.disabled=false};
+$("reveal").onchange=async()=>{const want=$("reveal").checked;try{await store.saveConfig({presenters:presenters(),revealed:want})}catch(err){$("reveal").checked=revealed();$("execMsg").className="msg err";$("execMsg").textContent=errMsg(err)}};
 $("vList").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;
  if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="แตะอีกครั้งเพื่อลบ";return}
  try{await store.delVote(b.dataset.del)}catch(err){b.textContent="ลบไม่ได้"}};
 
 // ---------- start ----------
+let busy=false;
+async function refresh(){if(busy)return;busy=true;try{await store.load()}catch(e){netState(false)}busy=false}
 render();
-(async()=>{
- let timer;const t=new Promise(r=>timer=setTimeout(()=>r(null),10000));
- try{db=window.claude&&window.claude.use?await Promise.race([window.claude.use("db"),t]):null}catch(e){db=null}
- clearTimeout(timer);
- if(db){try{const u=await window.claude.use("user");S.isOwner=u?!!(await u.isOwner()):false}catch(e){}}
- else{$("banner").hidden=false;$("banner").textContent="โหมดเครื่องเดียว: ตอนนี้คะแนนเก็บไว้ในเครื่องนี้เท่านั้น เหมาะกับการเวียนโหวตบนเครื่องเดียวในห้องประชุม"}
- store.subscribe();
-})();
+if(!API){$("banner").hidden=false;$("banner").textContent="โหมดเครื่องเดียว: ตอนนี้คะแนนเก็บไว้ในเครื่องนี้เท่านั้น เหมาะกับการเวียนโหวตบนเครื่องเดียวในห้องประชุม"}
+refresh();
+if(API){setInterval(()=>{if(document.visibilityState==="visible")refresh()},POLL_MS);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()})}
 }
 </script>
 </body>
